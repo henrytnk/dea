@@ -17,7 +17,7 @@
   </div>
 </section>
 
-<footer class="bg-ink text-white/75">
+<footer class="bg-navy text-white/75">
   <div class="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
     <div>
       <p class="font-serif text-4xl font-semibold text-white">D<span class="text-gold-soft">&amp;</span>A</p>
@@ -52,9 +52,9 @@
         @foreach ($stores as $store)
           <li>
             <a href="{{ home_url('/'.$store['slug'].'/') }}" class="font-medium text-white hover:text-gold-soft">D&amp;A {{ $store['city'] }}</a>
-            <a href="https://api.whatsapp.com/send?l=pt_BR&phone={{ $store['wa'] }}" target="_blank" rel="noopener" class="mt-0.5 flex items-center gap-1.5 hover:text-white">
-              <x-icon name="whatsapp" class="size-3.5" /> {{ $store['phone'] }}
-              @if ($store['note']) <span class="text-white/45">· {{ $store['note'] }}</span> @endif
+            @if ($store['note']) <p class="mt-0.5 text-xs text-white/50">{{ $store['note'] }}</p> @endif
+            <a href="https://api.whatsapp.com/send?l=pt_BR&phone={{ $store['wa'] }}" target="_blank" rel="noopener" class="mt-1 flex items-center gap-1.5 whitespace-nowrap hover:text-white">
+              <x-icon name="whatsapp" class="size-3.5 shrink-0 text-gold-soft" /> {{ $store['phone'] }}
             </a>
           </li>
         @endforeach

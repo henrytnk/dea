@@ -4,7 +4,7 @@
 @endphp
 
 {{-- Utility bar --}}
-<div class="bg-ink text-[12px] text-white/80">
+<div class="bg-navy text-[12px] text-white/80">
   <div class="container-site flex h-10 items-center justify-between gap-4">
     <div class="flex items-center gap-5 overflow-hidden">
       <a href="{{ $contacts['sac']['whatsapp'] }}" target="_blank" rel="noopener" class="hidden items-center gap-1.5 hover:text-white sm:flex">

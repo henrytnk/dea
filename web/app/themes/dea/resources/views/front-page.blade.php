@@ -54,7 +54,7 @@
   </section>
 
   {{-- Store notice (from the current site) --}}
-  <section class="bg-wine text-white">
+  <section class="bg-navy text-white">
     <div class="container-site flex flex-col items-start justify-between gap-3 py-4 text-sm sm:flex-row sm:items-center">
       <p class="flex items-center gap-2"><x-icon name="map-pin" class="size-4 text-gold-soft" /> <strong class="font-semibold">Loja São Paulo em novo endereço:</strong> Rua Herval, 602 – Belenzinho · Estacionamento ao lado, 1 hora grátis.</p>
       <a href="{{ home_url('/da-sao-paulo-2/') }}" class="link-underline decoration-white/40 hover:decoration-white">Venha nos visitar</a>

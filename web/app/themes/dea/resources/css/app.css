@@ -9,16 +9,17 @@
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Cormorant", ui-serif, Georgia, serif;
 
-  --color-ink: #1c1917;
-  --color-ink-soft: #44403c;
-  --color-muted: #57534e;
-  --color-line: #e7e5e4;
-  --color-line-strong: #d6d3d1;
-  --color-ivory: #faf8f4;
-  --color-sand: #f3eee6;
-  --color-gold: #a16207;
-  --color-gold-soft: #c9a15a;
-  --color-wine: #6b1d2a;
+  --color-ink: #0e1748;
+  --color-ink-soft: #353c62;
+  --color-muted: #5c6180;
+  --color-line: #e4e7ee;
+  --color-line-strong: #cdd2de;
+  --color-ivory: #ffffff;
+  --color-sand: #f3f5f9;
+  --color-gold: #8a6a28;
+  --color-gold-soft: #cca75d;
+  --color-wine: #8a1c2b;
+  --color-navy: #00083a;
   --color-success: #166534;
   --color-danger: #b91c1c;
 
@@ -42,7 +43,7 @@
 @utility eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-gold; }
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] transition duration-200 cursor-pointer min-h-11; }
 @utility btn-dark { @apply btn bg-ink text-white hover:bg-ink-soft; }
-@utility btn-gold { @apply btn bg-gold text-white hover:bg-[#854d0e]; }
+@utility btn-gold { @apply btn bg-gold-soft text-navy hover:bg-[#d9b978]; }
 @utility btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white; }
 @utility btn-light { @apply btn bg-white text-ink hover:bg-sand; }
 @utility link-underline { @apply underline decoration-gold/40 underline-offset-4 hover:decoration-gold; }
