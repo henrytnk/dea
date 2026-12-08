@@ -71,41 +71,82 @@
     <nav class="hidden border-t border-line lg:block" aria-label="Principal">
       <ul class="container-site flex items-center justify-center gap-1">
         @foreach ($primaryMenu as $item)
-          @php($hasMega = collect($item['children'])->contains(fn ($c) => ! empty($c['children'])))
+          <?php
+            $kids = $item['children'];
+            $hasGroups = collect($kids)->contains(fn ($c) => ! empty($c['children']));
+            $cols = count($kids) > 12 ? 'grid-cols-3' : 'grid-cols-2';
+          ?>
           <li class="group static">
             <a href="{{ $item['url'] ?? '#' }}"
-               class="flex h-12 items-center gap-1 whitespace-nowrap px-2.5 text-[11.5px] xl:px-4 xl:text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-soft hover:text-ink {{ $item['active'] ? 'text-ink' : '' }}"
-               @if ($item['children']) aria-haspopup="true" @endif>
+               class="relative flex h-12 items-center gap-1 whitespace-nowrap px-2.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-ink group-hover:text-ink xl:px-4 xl:text-[12px] {{ $item['active'] ? 'text-ink' : '' }}"
+               @if ($kids) aria-haspopup="true" @endif>
               {{ $item['title'] }}
-              @if ($item['children']) <x-icon name="chevron-down" class="size-3.5 transition group-hover:rotate-180" /> @endif
+              @if ($kids) <x-icon name="chevron-down" class="size-3.5 text-gold transition duration-200 group-hover:rotate-180" /> @endif
+              <span class="absolute inset-x-2.5 bottom-0 h-0.5 origin-center scale-x-0 rounded-full bg-gold-soft transition duration-300 group-hover:scale-x-100 xl:inset-x-4 {{ $item['active'] ? 'scale-x-100' : '' }}"></span>
             </a>
 
-            @if ($item['children'])
-              <div class="invisible absolute inset-x-0 top-full border-y border-line bg-white opacity-0 shadow-xl shadow-black/5 transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <div class="container-site py-8">
-                  @if ($hasMega)
-                    <div class="grid grid-cols-4 gap-10">
-                      @foreach ($item['children'] as $col)
-                        <div>
-                          @if ($col['url'])
-                            <a href="{{ $col['url'] }}" class="eyebrow hover:text-ink">{{ $col['title'] }}</a>
-                          @else
-                            <p class="eyebrow">{{ $col['title'] }}</p>
-                          @endif
-                          <ul class="mt-4 space-y-2">
-                            @foreach ($col['children'] as $link)
-                              <li><a href="{{ $link['url'] }}" class="text-sm text-ink-soft hover:text-gold">{{ $link['title'] }}</a></li>
-                            @endforeach
-                          </ul>
-                        </div>
+            @if ($kids)
+              <div class="invisible absolute inset-x-0 top-full -translate-y-1 border-t border-line bg-white opacity-0 shadow-[0_24px_48px_-24px_rgba(14,23,72,.25)] transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-75">
+                <div class="container-site grid gap-12 py-10 {{ $item['featured'] ? 'grid-cols-[1fr_auto]' : '' }}">
+                  <div class="min-w-0">
+                    <div class="mb-7 flex items-end justify-between gap-6 border-b border-line pb-5">
+                      <div>
+                        <p class="eyebrow">{{ $item['slug'] === 'nossas-lojas' ? 'Visite-nos' : 'Departamento' }}</p>
+                        <p class="mt-1 font-serif text-3xl leading-none text-ink">{{ $item['title'] }}</p>
+                      </div>
+                      @if ($item['url'])
+                        <a href="{{ $item['url'] }}" class="group/all inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink hover:text-gold">
+                          Ver tudo <x-icon name="arrow-right" class="size-4 transition group-hover/all:translate-x-1" />
+                        </a>
+                      @endif
+                    </div>
+
+                    @if ($hasGroups)
+                      <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-12">
+                        @foreach ($kids as $col)
+                          <?php $isYears = collect($col['children'])->every(fn ($l) => $l['icon'] === 'calendario'); ?>
+                          <div>
+                            <p class="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">{{ $col['title'] }}</p>
+                            @if ($isYears)
+                              <ul class="grid grid-cols-2 gap-2">
+                                @foreach ($col['children'] as $link)
+                                  <li>
+                                    <a href="{{ $link['url'] }}" class="flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-sm text-ink-soft transition hover:border-gold-soft hover:bg-sand hover:text-ink">
+                                      <x-sacred-icon name="calendario" class="size-5 shrink-0 text-gold" />
+                                      {{ str_replace('Coleção ', '', $link['title']) }}
+                                    </a>
+                                  </li>
+                                @endforeach
+                              </ul>
+                            @else
+                              <ul class="grid grid-cols-2 gap-x-6 gap-y-1">
+                                @foreach ($col['children'] as $link)
+                                  <li>@include('partials.mega-link', ['link' => $link])</li>
+                                @endforeach
+                              </ul>
+                            @endif
+                          </div>
+                        @endforeach
+                      </div>
+                    @else
+                      <ul class="grid {{ $cols }} gap-x-6 gap-y-1">
+                        @foreach ($kids as $link)
+                          <li>@include('partials.mega-link', ['link' => $link])</li>
+                        @endforeach
+                      </ul>
+                    @endif
+                  </div>
+
+                  @if ($item['featured'])
+                    <div class="flex gap-5 border-l border-line pl-12">
+                      @foreach ($item['featured'] as $card)
+                        <a href="{{ $card['url'] }}" class="group/card block w-[190px] xl:w-[220px]">
+                          <span class="block aspect-[4/5] overflow-hidden rounded-2xl bg-sand ring-1 ring-line">{!! $card['image'] !!}</span>
+                          <span class="mt-4 block text-[10.5px] font-semibold uppercase tracking-[0.2em] text-gold">{{ $card['eyebrow'] }}</span>
+                          <span class="mt-1 block font-serif text-lg leading-snug text-ink underline decoration-gold-soft/50 underline-offset-4 transition group-hover/card:decoration-gold">{{ $card['label'] }}</span>
+                        </a>
                       @endforeach
                     </div>
-                  @else
-                    <ul class="grid grid-cols-4 gap-x-10 gap-y-2">
-                      @foreach ($item['children'] as $link)
-                        <li><a href="{{ $link['url'] }}" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-sand hover:text-ink">{{ $link['title'] }} <x-icon name="chevron-right" class="size-4 text-line-strong" /></a></li>
-                      @endforeach
-                    </ul>
                   @endif
                 </div>
               </div>
@@ -138,18 +179,36 @@
             <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between px-3 text-sm font-semibold uppercase tracking-wider">
               {{ $item['title'] }} <x-icon name="chevron-down" class="size-4 transition group-open:rotate-180" />
             </summary>
-            <div class="pb-3 pl-3">
-              @if ($item['url'])<a href="{{ $item['url'] }}" class="block px-3 py-2 text-sm font-medium text-gold">Ver tudo</a>@endif
+            <div class="pb-3">
+              @if ($item['url'])<a href="{{ $item['url'] }}" class="flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-gold">Ver tudo em {{ $item['title'] }} <x-icon name="arrow-right" class="size-4" /></a>@endif
               @foreach ($item['children'] as $col)
                 @if ($col['children'])
                   <p class="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">{{ $col['title'] }}</p>
-                  @foreach ($col['children'] as $link)
-                    <a href="{{ $link['url'] }}" class="block px-3 py-2 text-sm text-ink-soft">{{ $link['title'] }}</a>
-                  @endforeach
+                  <div class="grid grid-cols-2 gap-1 px-1">
+                    @foreach ($col['children'] as $link)
+                      <a href="{{ $link['url'] }}" class="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-ink-soft active:bg-sand">
+                        <x-sacred-icon :name="$link['icon']" class="size-5 shrink-0 text-gold" /> <span class="leading-tight">{{ str_replace('Coleção ', '', $link['title']) }}</span>
+                      </a>
+                    @endforeach
+                  </div>
                 @else
-                  <a href="{{ $col['url'] }}" class="block px-3 py-2 text-sm text-ink-soft">{{ $col['title'] }}</a>
+                  <a href="{{ $col['url'] }}" class="flex min-h-12 items-center gap-3 rounded-lg px-2 text-sm text-ink-soft active:bg-sand">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-sand text-gold ring-1 ring-line"><x-sacred-icon :name="$col['icon']" class="size-5" /></span>
+                    {{ $col['title'] }}
+                  </a>
                 @endif
               @endforeach
+              @if ($item['featured'])
+                <div class="mt-4 grid grid-cols-2 gap-3 px-2">
+                  @foreach ($item['featured'] as $card)
+                    <a href="{{ $card['url'] }}" class="group/card block">
+                      <span class="block aspect-[4/5] overflow-hidden rounded-xl bg-sand ring-1 ring-line">{!! $card['image'] !!}</span>
+                      <span class="mt-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">{{ $card['eyebrow'] }}</span>
+                      <span class="block font-serif text-base leading-snug text-ink">{{ $card['label'] }}</span>
+                    </a>
+                  @endforeach
+                </div>
+              @endif
             </div>
           </details>
         @else
