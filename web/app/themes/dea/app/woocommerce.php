@@ -1,0 +1,152 @@
+<?php
+
+/**
+ * WooCommerce integration.
+ */
+
+namespace App;
+
+/**
+ * Let WooCommerce find our Blade templates for shop, category and product pages.
+ */
+add_filter('woocommerce_template_loader_files', function ($templates, $default_file) {
+    $map = [
+        'archive-product.php' => 'resources/views/woocommerce/archive-product.blade.php',
+        'taxonomy-product_cat.php' => 'resources/views/woocommerce/archive-product.blade.php',
+        'taxonomy-product_tag.php' => 'resources/views/woocommerce/archive-product.blade.php',
+        'single-product.php' => 'resources/views/woocommerce/single-product.blade.php',
+    ];
+
+    return isset($map[$default_file])
+        ? array_merge([$map[$default_file]], $templates)
+        : $templates;
+}, 10, 2);
+
+/**
+ * Drop WooCommerce's default front-end CSS; the theme styles everything.
+ */
+add_filter('woocommerce_enqueue_styles', function ($styles) {
+    unset($styles['woocommerce-general'], $styles['woocommerce-layout'], $styles['woocommerce-smallscreen']);
+
+    return $styles;
+});
+
+/**
+ * Shop loop settings.
+ */
+add_filter('loop_shop_per_page', fn () => 24);
+add_filter('loop_shop_columns', fn () => 4);
+add_filter('woocommerce_output_related_products_args', function ($args) {
+    return array_merge($args, ['posts_per_page' => 4, 'columns' => 4]);
+});
+
+/**
+ * Breadcrumb markup.
+ */
+add_filter('woocommerce_breadcrumb_defaults', function () {
+    return [
+        'delimiter' => '<span class="mx-2 text-line-strong" aria-hidden="true">/</span>',
+        'wrap_before' => '<nav class="text-xs text-muted" aria-label="Breadcrumb">',
+        'wrap_after' => '</nav>',
+        'before' => '',
+        'after' => '',
+        'home' => 'Início',
+    ];
+});
+
+/**
+ * Keep the header cart count in sync after AJAX add-to-cart.
+ */
+add_filter('woocommerce_add_to_cart_fragments', function ($fragments) {
+    $count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+    $fragments['span.dea-cart-count'] = '<span class="dea-cart-count absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-white'.($count ? '' : ' hidden').'">'.$count.'</span>';
+
+    return $fragments;
+});
+
+/**
+ * Sample-data images: attachments imported with a `_dea_remote_src` meta value
+ * are served straight from that URL until the real media library is migrated.
+ */
+add_filter('wp_get_attachment_image_src', function ($image, $id, $size) {
+    $remote = get_post_meta($id, '_dea_remote_src', true);
+    if (! $remote) {
+        return $image;
+    }
+
+    // Only the 150px and 300px crops exist for every image on the live site.
+    $sizes = [
+        'thumbnail' => [150, '-150x150'],
+        'woocommerce_gallery_thumbnail' => [150, '-150x150'],
+        'medium' => [300, '-300x300'],
+    ];
+    [$w, $suffix] = is_string($size) && isset($sizes[$size]) ? $sizes[$size] : [1000, ''];
+    $url = $suffix ? preg_replace('/(\.[a-z]+)$/i', $suffix.'$1', $remote) : $remote;
+
+    return [$url, $w, $w, (bool) $suffix];
+}, 10, 3);
+
+add_filter('wp_get_attachment_url', function ($url, $id) {
+    return get_post_meta($id, '_dea_remote_src', true) ?: $url;
+}, 10, 2);
+
+add_filter('wp_calculate_image_srcset', function ($sources, $size, $src, $meta, $id) {
+    return get_post_meta($id, '_dea_remote_src', true) ? false : $sources;
+}, 10, 5);
+
+/**
+ * Helpers used by the views.
+ */
+function dea_product_secondary_image($product): ?string
+{
+    $ids = $product->get_gallery_image_ids();
+
+    return $ids ? wp_get_attachment_image($ids[0], 'woocommerce_thumbnail', false, [
+        'class' => 'absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100',
+        'loading' => 'lazy',
+        'alt' => '',
+    ]) : null;
+}
+
+/**
+ * Image for a product category: its own thumbnail, else the newest product's image.
+ */
+function dea_term_image($term, string $size = 'woocommerce_thumbnail', array $attr = []): string
+{
+    $attr = array_merge(['class' => 'h-full w-full object-cover', 'loading' => 'lazy', 'alt' => ''], $attr);
+    $thumb = (int) get_term_meta($term->term_id, 'thumbnail_id', true);
+    if ($thumb) {
+        return wp_get_attachment_image($thumb, $size, false, $attr);
+    }
+    $ids = wc_get_products(['category' => dea_term_and_children($term->slug), 'limit' => 1, 'return' => 'ids', 'status' => 'publish']);
+
+    return $ids ? (wc_get_product($ids[0])->get_image($size, $attr) ?: '') : '';
+}
+
+/**
+ * Newest products in a category.
+ */
+function dea_products_in(string $slug, int $limit = 8): array
+{
+    return wc_get_products(['category' => dea_term_and_children($slug), 'limit' => $limit, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC']);
+}
+
+/**
+ * A category slug plus the slugs of all its sub-categories.
+ */
+function dea_term_and_children(string $slug): array
+{
+    $term = get_term_by('slug', $slug, 'product_cat');
+    if (! $term) {
+        return [$slug];
+    }
+    $children = get_terms(['taxonomy' => 'product_cat', 'child_of' => $term->term_id, 'fields' => 'slugs', 'hide_empty' => false]);
+
+    return array_merge([$slug], is_wp_error($children) ? [] : $children);
+}
+
+/**
+ * Button labels used on the live store.
+ */
+add_filter('woocommerce_product_single_add_to_cart_text', fn () => 'Comprar');
+add_filter('woocommerce_product_add_to_cart_text', fn () => 'Ver detalhes');
