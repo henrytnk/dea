@@ -287,7 +287,7 @@ function dea_item(int $menu, string $title, array $target, int $parent = 0): int
 }
 
 $m = dea_menu('Menu principal', 'primary_navigation');
-dea_item($m, 'Home', ['url' => home_url('/')]);
+dea_item($m, 'Início', ['url' => home_url('/')]);
 
 $col = dea_item($m, 'Coleções', ['cat' => 'colecoes']);
 $porAno = dea_item($m, 'Por Ano', ['url' => '#'], $col);

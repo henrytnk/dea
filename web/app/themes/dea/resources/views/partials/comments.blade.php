@@ -30,7 +30,7 @@
 
     @if ($closed())
       <x-alert type="warning">
-        {!! __('Comments are closed.', 'sage') !!}
+        {!! __('Os comentários estão fechados.', 'dea') !!}
       </x-alert>
     @endif
 

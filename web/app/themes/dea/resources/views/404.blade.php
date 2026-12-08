@@ -5,7 +5,7 @@
 
   @if (! have_posts())
     <x-alert type="warning">
-      {!! __('Sorry, but the page you are trying to view does not exist.', 'sage') !!}
+      {!! __('A página que você procura não existe ou mudou de endereço.', 'dea') !!}
     </x-alert>
 
     {!! get_search_form(false) !!}

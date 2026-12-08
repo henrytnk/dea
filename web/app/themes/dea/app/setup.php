@@ -163,12 +163,12 @@ add_action('widgets_init', function () {
     ];
 
     register_sidebar([
-        'name' => __('Primary', 'sage'),
+        'name' => __('Principal', 'dea'),
         'id' => 'sidebar-primary',
     ] + $config);
 
     register_sidebar([
-        'name' => __('Footer', 'sage'),
+        'name' => __('Rodapé', 'dea'),
         'id' => 'sidebar-footer',
     ] + $config);
 });
