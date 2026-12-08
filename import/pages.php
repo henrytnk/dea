@@ -221,4 +221,11 @@ if ($n = get_page_by_path('noticias')) {
     wp_trash_post($n->ID);
 }
 
+// Cart block: use the theme's empty state and a Portuguese cross-sells heading.
+$cartId = (int) get_option('woocommerce_cart_page_id');
+$cart = get_post_field('post_content', $cartId);
+$cart = preg_replace('#(<div class="wp-block-woocommerce-empty-cart-block">).*?(</div>\s*<!-- /wp:woocommerce/empty-cart-block -->)#s', "$1<!-- wp:shortcode -->\n[dea_cart_empty]\n<!-- /wp:shortcode -->$2", $cart, 1);
+$cart = str_replace('<!-- wp:pattern {"slug":"woocommerce/cart-cross-sells-message"} /-->', "<!-- wp:heading {\"className\":\"dea-cross-title\"} -->\n<h2 class=\"wp-block-heading dea-cross-title\">Você também pode gostar</h2>\n<!-- /wp:heading -->", $cart);
+wp_update_post(['ID' => $cartId, 'post_content' => $cart]);
+
 WP_CLI::success('Updated '.count($pages).' pages.');

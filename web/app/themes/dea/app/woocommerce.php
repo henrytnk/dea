@@ -150,3 +150,8 @@ function dea_term_and_children(string $slug): array
  */
 add_filter('woocommerce_product_single_add_to_cart_text', fn () => 'Comprar');
 add_filter('woocommerce_product_add_to_cart_text', fn () => 'Ver detalhes');
+
+/**
+ * Empty cart state, used inside the cart block: [dea_cart_empty]
+ */
+add_shortcode('dea_cart_empty', fn () => \Roots\view('partials.cart-empty')->render());
