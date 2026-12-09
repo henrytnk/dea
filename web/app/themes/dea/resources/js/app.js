@@ -116,6 +116,15 @@ if (buy) {
   }
 }
 
+// Simple scroll carousels
+document.querySelectorAll('[data-carousel]').forEach((c) => {
+  const track = c.querySelector('[data-carousel-track]');
+  if (!track) return;
+  const step = () => (track.firstElementChild?.getBoundingClientRect().width || 300) + 20;
+  c.querySelector('[data-carousel-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  c.querySelector('[data-carousel-next]')?.addEventListener('click', () => track.scrollBy({ left: step() }));
+});
+
 // Gentle reveal on scroll
 const items = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
