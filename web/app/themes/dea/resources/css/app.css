@@ -331,6 +331,11 @@
   .dea-tile[aria-pressed=true] .dea-tile-label { @apply font-semibold text-ink; }
 }
 
+/* Back symbol card in the preview: same white card and label for every back symbol. */
+[data-layers] { container-type: size; }
+.dea-back-card { position: absolute; left: 80.8%; top: 11.6%; width: 13.8%; height: 18.4%; background: #fff; display: flex; justify-content: center; }
+.dea-back-card span { margin-top: .5cqw; font: 800 2.2cqw/1.05 Montserrat, system-ui, sans-serif; letter-spacing: .02em; text-transform: uppercase; text-align: center; color: rgb(70 99 139); }
+
 /* Preview loading: the old picture fades a little and a small spinner turns. */
 [data-layers] > * { transition: opacity .25s ease; }
 [data-layers][aria-busy=true] > * { opacity: .45; }

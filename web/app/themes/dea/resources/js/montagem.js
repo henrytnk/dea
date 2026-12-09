@@ -62,13 +62,16 @@ export default function montagem(root) {
       list.push({ galao: orphrey, mask });
     } else list.push({ src: (chosen('placement') || orphrey)?.src });
     // Store cut-outs sit where the builder's own medallion and symbols go (x, y, w, h as parts of the canvas).
-    const spot = { medallion: [0.513, 0.24, 0.13, 0.168], front: [0.514, 0.226, 0.1, 0.1], back: [0.876, 0.208, 0.12, 0.15] };
+    const spot = { medallion: [0.513, 0.24, 0.13, 0.168], front: [0.514, 0.226, 0.1, 0.1], back: [0.876, 0.234, 0.12, 0.112] };
     ['medallion', 'front', 'back'].forEach((k) => {
       const o = chosen(k);
-      if (o?.photo) list.push({ cut: o, at: spot[k], ring: k === 'medallion' });
-      else list.push({ src: o?.src });
+      if (!o || o.none) return;
+      // The back symbol sits on a small card that always carries the "Símbolo costas" label.
+      if (k === 'back') list.push({ backCard: true });
+      if (o.photo) list.push({ cut: o, at: spot[k], ring: k === 'medallion' });
+      else list.push({ src: o.src, clipTop: k === 'back' ? 0.172 : 0 });
     });
-    return list.filter((l) => l.src || l.swatch || l.galao || l.cut);
+    return list.filter((l) => l.src || l.swatch || l.galao || l.cut || l.backCard);
   };
 
   // Draw a fabric onto the garment: swatch texture multiplied over the light fabric's shading.
@@ -211,13 +214,15 @@ export default function montagem(root) {
     root.querySelector('[data-layers-main]').setAttribute('aria-label', summaryText() || 'Pré-visualização vazia');
   };
 
-  const layersHtml = (list) => list.map((l, i) => (l.cut
+  const layersHtml = (list) => list.map((l, i) => (l.backCard
+      ? `<span class="dea-back-card" style="z-index:${i + 1}" aria-hidden="true"><span>Símbolo<br>costas</span></span>`
+      : l.cut
       ? `<canvas width="1000" height="1000" data-cut-canvas data-photo="${upl(encodeURI(l.cut.photo))}" data-crop="${l.cut.crop.join(',')}" data-at="${l.at.join(',')}"${l.ring ? ' data-ring="1"' : ''} class="absolute inset-0 h-full w-full" style="z-index:${i + 1}"></canvas>`
       : l.galao
       ? `<canvas width="1000" height="1000" data-galao-canvas data-mask="${url(l.mask)}" data-photo="${upl(encodeURI(l.galao.photo))}" data-crop="${l.galao.crop.join(',')}" class="absolute inset-0 h-full w-full" style="z-index:${i + 1}"></canvas>`
       : l.swatch
       ? `<canvas width="1000" height="1000" data-fabric-canvas data-shade="${url(l.shade)}" data-swatch="${upl(l.swatch)}" class="absolute inset-0 h-full w-full" style="z-index:${i + 1}"></canvas>`
-      : `<img src="${url(l.src)}" alt="" class="absolute inset-0 h-full w-full object-contain${l.bare ? ' dea-bare' : ''}" style="z-index:${i + 1}">`)).join('');
+      : `<img src="${url(l.src)}" alt="" class="absolute inset-0 h-full w-full object-contain${l.bare ? ' dea-bare' : ''}" style="z-index:${i + 1}${l.clipTop ? `;clip-path:inset(${l.clipTop * 100}% 0 0 0)` : ''}">`)).join('');
 
   const titles = { model: 'Modelo', fabric: 'Tecido', orphrey: 'Galão', placement: 'Posição', medallion: 'Medalhão', front: 'Frente', back: 'Costas' };
   const summaryText = () => ORDER.filter((k) => chosen(k)).map((k) => `${titles[k]}: ${chosen(k).label}`).join(' · ');
