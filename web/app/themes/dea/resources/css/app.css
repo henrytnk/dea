@@ -86,7 +86,7 @@
 
   .dea-quotes { @apply grid gap-6 md:grid-cols-2; }
   .dea-quotes blockquote { @apply m-0 flex flex-col rounded-2xl border border-line bg-white p-7 font-sans text-base not-italic text-ink-soft border-l; }
-  .dea-quotes blockquote img { @apply my-0 mb-5 aspect-[4/3] w-full rounded-xl object-cover; }
+  .dea-quotes blockquote img { @apply my-0 mb-5 aspect-[4/3] w-full rounded-xl object-contain; }
   .dea-quotes blockquote p { @apply mb-5 font-serif text-lg italic leading-relaxed text-ink; }
   .dea-quotes cite { @apply mt-auto text-sm not-italic text-muted; }
   .dea-quotes cite strong { @apply text-ink; }
@@ -166,6 +166,60 @@
   .wc-block-cart, .wc-block-checkout { @apply text-[15px]; }
   .wc-block-components-text-input input, .wc-block-components-combobox input { @apply rounded-lg!; }
   .wc-block-components-product-name { @apply font-serif text-lg! text-ink!; }
+
+  /* Premium cart */
+  .wc-block-cart .wc-block-cart__main { @apply rounded-[28px] border border-line bg-white px-4 py-2 sm:px-8; }
+  .wc-block-cart table.wc-block-cart-items { @apply m-0; }
+  .wc-block-cart .wc-block-cart-items__header th { @apply border-b border-line pb-4! pt-5! text-[11px]! font-semibold! uppercase tracking-[0.18em] text-muted; }
+  .wc-block-cart .wc-block-cart-items__row { @apply border-b border-line; }
+  .wc-block-cart .wc-block-cart-items__row:last-child { @apply border-b-0; }
+  .wc-block-cart .wc-block-cart-items__row > td { @apply border-0! py-7!; }
+  .wc-block-cart .wc-block-cart-item__image { @apply w-20! pr-0!; }
+  .wc-block-cart.is-large .wc-block-cart-item__image { @apply w-32!; }
+  .wc-block-cart .wc-block-cart-item__image a { @apply block aspect-[4/5] overflow-hidden rounded-2xl bg-sand p-1.5 ring-1 ring-line; }
+  .wc-block-cart .wc-block-cart-item__image img { @apply h-full! w-full! rounded-xl object-contain; }
+  .wc-block-cart .wc-block-cart-item__product { @apply pl-4!; }
+  .wc-block-cart.is-large .wc-block-cart-item__product { @apply pl-6!; }
+  .wc-block-cart .wc-block-components-product-name { @apply text-xl! leading-tight no-underline! hover:text-gold!; }
+  .wc-block-cart.is-large .wc-block-components-product-name { @apply text-2xl!; }
+  .wc-block-cart .wc-block-cart-item__prices { @apply mt-1.5 text-sm text-muted; }
+  .wc-block-cart .wc-block-components-product-metadata { @apply mt-3 space-y-0.5 text-[13px] leading-6 text-ink-soft; }
+  .wc-block-cart .wc-block-cart-item__quantity { @apply mt-5 flex items-center gap-4; }
+  .wc-block-cart .wc-block-components-quantity-selector { @apply m-0! h-11 w-32! rounded-full! border-line-strong!; }
+  .wc-block-cart .wc-block-components-quantity-selector::after { @apply rounded-full! border-0!; }
+  .wc-block-cart .wc-block-components-quantity-selector input { @apply font-medium text-ink; }
+  .wc-block-cart .wc-block-components-quantity-selector__button { @apply min-w-10! text-lg! text-ink-soft! hover:text-ink!; }
+  .wc-block-cart .wc-block-cart-item__remove-link { @apply grid! size-10 place-items-center rounded-full text-muted! transition hover:bg-sand hover:text-wine!; }
+  .wc-block-cart .wc-block-cart-item__total .wc-block-components-product-price,
+  .wc-block-cart .wc-block-cart-item__total .wc-block-components-formatted-money-amount { @apply font-serif text-base! text-ink; }
+  .wc-block-cart.is-large .wc-block-cart-item__total .wc-block-components-formatted-money-amount { @apply text-xl!; }
+
+  .wc-block-cart .wc-block-cart__sidebar { @apply pl-0! lg:pl-8!; }
+  .wc-block-cart .wp-block-woocommerce-cart-totals-block { @apply rounded-[28px] bg-navy p-6! text-white sm:p-7! lg:sticky lg:top-36; }
+  .wc-block-cart .wc-block-cart__totals-title { @apply mb-2! p-0! font-serif! text-3xl! font-normal! normal-case! tracking-normal! text-white!; }
+  .wc-block-cart .wc-block-components-totals-wrapper { @apply border-white/10! px-0!; }
+  .wc-block-cart .wc-block-components-panel__button { @apply text-sm text-white/75! hover:text-white!; }
+  .wc-block-cart .wc-block-components-panel__button svg { @apply fill-white/60!; }
+  .wc-block-cart .wc-block-components-totals-coupon input { @apply bg-white! text-ink!; }
+  .wc-block-cart .wc-block-components-totals-item { @apply px-0! text-white/80; }
+  .wc-block-cart .wc-block-components-totals-footer-item .wc-block-components-totals-item__label { @apply font-serif text-xl font-normal! text-white; }
+  .wc-block-cart .wc-block-components-totals-footer-item .wc-block-components-totals-item__value { @apply font-serif text-3xl! font-normal! text-gold-soft; }
+  .wc-block-cart .wc-block-components-totals-item__description { @apply text-xs text-white/55; }
+  .wc-block-cart .wc-block-cart__submit-container { @apply p-0!; }
+  .wc-block-cart .wc-block-cart__submit-button { @apply mt-2 min-h-14! bg-gold-soft! text-[13px]! font-semibold! uppercase tracking-[0.16em] text-navy! hover:bg-[#d9b978]!; }
+
+  .wc-block-cart .wc-block-cart__submit-button .wc-block-components-button__text { @apply text-[13px] font-semibold uppercase tracking-[0.16em]; }
+  .wc-block-cart:not(.is-large) .wc-block-cart-items__row { grid-template-columns: 72px minmax(0, 1fr) !important; }
+  .wc-block-cart:not(.is-large) .wc-block-cart-item__image { grid-column: 1 !important; grid-row: 1 / span 2 !important; @apply w-[72px]!; }
+  .wc-block-cart:not(.is-large) .wc-block-cart-item__product { grid-column: 2 !important; grid-row: 1 !important; @apply pb-2!; }
+  .wc-block-cart:not(.is-large) .wc-block-cart-item__total { grid-column: 2 !important; grid-row: 2 !important; @apply pl-4! pt-0! text-left!; }
+  .wc-block-cart:not(.is-large) .wc-block-cart-item__total-price-and-sale-badge-wrapper { @apply items-start!; }
+  .dea-cart-continue { @apply flex items-center gap-2 border-t border-line py-5 text-sm font-medium text-ink-soft hover:text-ink; }
+  .dea-cart-assure { @apply mt-6 border-t border-white/10 pt-6 text-sm; }
+  .dea-cart-assure ul { @apply space-y-3 text-white/75; }
+  .dea-cart-assure li { @apply flex items-center gap-3; }
+  .dea-cart-assure li svg { @apply shrink-0 text-gold-soft; }
+  .dea-cart-assure a { @apply mt-6 flex items-center justify-center gap-2 rounded-full border border-white/20 py-3 text-[13px] font-medium text-white transition hover:border-white hover:bg-white hover:text-ink; }
 
   /* Pagination */
   .woocommerce-pagination ul { @apply flex flex-wrap items-center justify-center gap-2; }

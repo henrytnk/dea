@@ -186,3 +186,14 @@ function dea_icon_for(string $slug): string
         'paramentos' => 'casula', 'metais' => 'calice', 'outros-produtos' => 'alfaia', 'colecoes' => 'estrela',
     ][$slug] ?? 'cruz';
 }
+
+/**
+ * Reassurance notes under the cart's checkout button.
+ */
+add_filter('render_block_woocommerce/proceed-to-checkout-block', function ($html) {
+    return $html.\Roots\view('partials.cart-assure')->render();
+});
+
+add_filter('render_block_woocommerce/cart-line-items-block', function ($html) {
+    return $html.\Roots\view('partials.cart-continue')->render();
+});
