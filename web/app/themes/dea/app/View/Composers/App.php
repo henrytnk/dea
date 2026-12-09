@@ -110,29 +110,7 @@ class App extends Composer
      */
     protected function menuIcon(string $slug): string
     {
-        if (str_starts_with($slug, 'colecao-20') && $slug !== 'colecao-2026-2027') {
-            return 'calendario';
-        }
-
-        return [
-            'alvas' => 'alva', 'batinas' => 'batina', 'kit-episcopal' => 'baculo', 'capas' => 'capa',
-            'casulas-romanas' => 'casula-romana', 'casulas' => 'casula', 'casula-semigotica' => 'casula-semigotica',
-            'dalmaticas' => 'dalmatica', 'kit-ordenacao' => 'kit', 'estolas' => 'estola', 'sobrepeliz' => 'sobrepeliz',
-            'mitras' => 'mitra', 'tunicas' => 'tunica', 'modo-de-lavar' => 'lavar',
-            'alfaias' => 'alfaia', 'cingulos' => 'cingulo', 'conopeus' => 'conopeu', 'estandarte' => 'estandarte',
-            'palas' => 'pala', 'pano-para-ambao' => 'ambao', 'toalhas-de-altar' => 'toalha', 'veus' => 'veu',
-            'alamares' => 'alamar', 'bacias-e-bandejas' => 'bandeja', 'caldeiras' => 'caldeira', 'calices' => 'calice',
-            'carrilhoes' => 'sino', 'casticais' => 'castical', 'ciborios-e-ambulas' => 'ciborio', 'conjuntos' => 'conjunto',
-            'cruzes' => 'cruz', 'galhetas' => 'galheta', 'jarro-e-lavabo' => 'jarro', 'kit-bispo' => 'baculo',
-            'lampadas' => 'lampada', 'naveta' => 'naveta', 'ostensorios' => 'ostensorio', 'patenas' => 'patena',
-            'pias' => 'pia', 'sacrarios' => 'sacrario', 'tecas' => 'teca', 'turibulos' => 'turibulo',
-            'diversos' => 'diversos', 'via-sacra' => 'via-sacra',
-            'colecao-2026-2027' => 'estrela', 'ano-vocacional' => 'estrela', 'colecao-mariana' => 'mariana',
-            'colecao-jubileu-da-misericordia' => 'porta', 'linha-economica' => 'etiqueta', 'conjuntos-especiais' => 'camadas',
-            'colecao-especial' => 'estrela', 'colecao-de-personalizados' => 'agulha', 'colecao-barcelona-gaudi' => 'catedral',
-            'dea-belo-horizonte' => 'online', 'dea-brasilia' => 'loja', 'dea-rio-de-janeiro' => 'loja', 'da-sao-paulo-2' => 'loja',
-            'personalizacao-casula' => 'agulha',
-        ][$slug] ?? 'cruz';
+        return \App\dea_icon_for($slug);
     }
 
     /**

@@ -169,8 +169,9 @@
 
   /* Pagination */
   .woocommerce-pagination ul { @apply flex flex-wrap items-center justify-center gap-2; }
-  .woocommerce-pagination .page-numbers { @apply grid h-11 min-w-11 place-items-center rounded-full border border-line px-3 text-sm hover:border-ink; }
-  .woocommerce-pagination .page-numbers.current { @apply bg-ink text-white border-ink; }
+  .woocommerce-pagination .page-numbers { @apply grid h-12 min-w-12 place-items-center rounded-full border border-line bg-white px-3 text-sm font-medium text-ink-soft transition hover:border-gold-soft hover:text-ink; }
+  .woocommerce-pagination .page-numbers.current { @apply border-ink bg-ink text-white; }
+  .woocommerce-pagination .page-numbers.dots { @apply border-transparent bg-transparent; }
 
   /* YITH wishlist button inside our layouts */
   .yith-wcwl-add-to-wishlist { @apply m-0!; }
