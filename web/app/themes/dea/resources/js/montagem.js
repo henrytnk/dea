@@ -25,8 +25,8 @@ export default function montagem(root) {
         return [{ options: own || options.placement[options.orphreyBase[state.model]] || [] }];
       }
       case 'medallion': return [...options.medallion.groups, { label: 'Sem medalhão', options: [options.medallion.none] }];
-      case 'front': return [{ options: options.front }, { label: 'Símbolos da loja', options: options.frontStore || [] }];
-      case 'back': return [{ options: options.back }, { label: 'Símbolos da loja', options: options.backStore || [] }];
+      case 'front': return [{ options: options.front }];
+      case 'back': return [{ options: options.back }];
     }
     return [];
   };
