@@ -1,4 +1,4 @@
-<div class="dea-cart-assure">
+<div class="dea-cart-assure{{ ! empty($light) ? ' dea-cart-assure--light' : '' }}">
   <ul>
     <li><x-icon name="shield" class="size-4" /> Pagamento seguro e dados protegidos</li>
     <li><x-icon name="truck" class="size-4" /> Envio para todo o Brasil e exterior</li>

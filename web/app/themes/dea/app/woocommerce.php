@@ -197,3 +197,7 @@ add_filter('render_block_woocommerce/proceed-to-checkout-block', function ($html
 add_filter('render_block_woocommerce/cart-line-items-block', function ($html) {
     return $html.\Roots\view('partials.cart-continue')->render();
 });
+
+add_filter('render_block_woocommerce/checkout-order-summary-block', function ($html) {
+    return $html.\Roots\view('partials.cart-assure', ['light' => true])->render();
+});
