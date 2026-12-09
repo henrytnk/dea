@@ -83,17 +83,24 @@ function dea_montagem_submit(): void
         $fail('incompleto');
     }
 
-    $base = dea_montagem_data()['base'];
+    $data = dea_montagem_data();
+    $base = $data['base'];
+    $uploads = $data['uploads'];
     $rows = '';
     $layers = '';
     foreach ($chosen as $label => $option) {
+        // Catalog options carry a photo from the shop's uploads; builder options carry their own thumbnail.
+        $thumb = ! empty($option['swatch']) ? $uploads.preg_replace('/(\.\w+)$/', '-150x150$1', $option['swatch'])
+            : (! empty($option['photo']) ? $uploads.$option['photo'] : (! empty($option['thumb']) ? $base.$option['thumb'] : ''));
         $rows .= sprintf(
             '<tr><td style="padding:8px 12px;border-bottom:1px solid #e4e7ee;color:#5c6180">%s</td><td style="padding:8px 12px;border-bottom:1px solid #e4e7ee"><img src="%s" width="40" height="40" style="vertical-align:middle;border-radius:6px;margin-right:8px" alt=""> %s</td></tr>',
             esc_html($label),
-            esc_url($base.$option['thumb']),
+            esc_url($thumb),
             esc_html($option['label'])
         );
-        if (! empty($option['src']) && $label !== 'Modelo') {
+        if (! empty($option['swatch'])) {
+            $layers .= sprintf('<li><a href="%1$s">%2$s</a></li>', esc_url($uploads.$option['swatch']), esc_html($label));
+        } elseif (! empty($option['src']) && $label !== 'Modelo') {
             $layers .= sprintf('<li><a href="%1$s">%2$s</a></li>', esc_url($base.$option['src']), esc_html($label));
         }
     }

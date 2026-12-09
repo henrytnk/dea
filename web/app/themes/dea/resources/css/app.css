@@ -322,6 +322,10 @@
   .dea-tile-label { @apply text-xs leading-tight text-ink-soft; }
   .dea-bare { filter: grayscale(1) brightness(1.55) contrast(.9); opacity: .9; }
   .dea-ribbon { @apply block h-[86%] w-[30px] bg-repeat-y shadow-[0_6px_14px_-6px_rgb(14_23_72/.45)] ring-1 ring-black/10; background-size: 30px auto; background-position: center top; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%); }
+  .dea-ribbon--photo { @apply relative overflow-hidden; }
+  .dea-ribbon--photo img { @apply absolute max-w-none; }
+  .dea-cut { @apply relative block overflow-hidden rounded-[50%] bg-white shadow-[0_6px_14px_-6px_rgb(14_23_72/.45)] ring-1 ring-black/10; }
+  .dea-cut img { @apply absolute max-w-none; }
   .dea-tile-icon { @apply block h-full w-full rounded-xl bg-[linear-gradient(160deg,#fff,#eef1f7)] p-[8%] transition duration-300; }
   .dea-tile:hover .dea-tile-icon { @apply scale-[1.04]; }
   .dea-tile[aria-pressed=true] .dea-tile-label { @apply font-semibold text-ink; }
