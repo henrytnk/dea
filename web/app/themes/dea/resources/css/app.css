@@ -331,4 +331,21 @@
   .dea-tile[aria-pressed=true] .dea-tile-label { @apply font-semibold text-ink; }
 }
 
+/* Preview loading: the old picture fades a little and a small spinner turns. */
+[data-layers] > * { transition: opacity .25s ease; }
+[data-layers][aria-busy=true] > * { opacity: .45; }
+[data-layers-main][aria-busy=true]::before {
+  content: ''; position: absolute; left: 50%; top: 50%; z-index: 49;
+  width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border-radius: 9999px;
+  background: rgb(255 255 255 / .92); box-shadow: 0 10px 30px -10px rgb(14 23 72 / .45);
+}
+[data-layers-main][aria-busy=true]::after {
+  content: ''; position: absolute; left: 50%; top: 50%; z-index: 50;
+  width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem;
+  border-radius: 9999px; border: 3px solid rgb(184 149 63 / .25); border-top-color: #b8953f;
+  animation: dea-spin .8s linear infinite;
+}
+@keyframes dea-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [data-layers-main][aria-busy=true]::after { animation-duration: 2.4s; } }
+
 .has-buybar .dea-wa-float { bottom: 5.5rem; }

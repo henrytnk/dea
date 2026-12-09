@@ -182,17 +182,29 @@ export default function montagem(root) {
     state = { ...state, ...patch };
     try { return layers(); } finally { state = saved; }
   };
-  const paintAll = (el) => {
-    el.querySelectorAll('[data-fabric-canvas]').forEach(paintFabric);
-    el.querySelectorAll('[data-galao-canvas]').forEach(paintGalao);
-    el.querySelectorAll('[data-cut-canvas]').forEach(paintCut);
-  };
+  const paintAll = (el) => [
+    ...[...el.querySelectorAll('[data-fabric-canvas]')].map(paintFabric),
+    ...[...el.querySelectorAll('[data-galao-canvas]')].map(paintGalao),
+    ...[...el.querySelectorAll('[data-cut-canvas]')].map(paintCut),
+    ...[...el.querySelectorAll('img')].map((img) => img.decode().catch(() => {})),
+  ];
 
+  // Build the new preview off-screen and swap it in only once it is fully drawn,
+  // so the garment never blinks out while a new fabric or galão loads.
+  let layerToken = 0;
   const renderLayers = () => {
     const html = layersHtml(layers());
-    root.ownerDocument.querySelectorAll('[data-layers]').forEach((el) => {
-      el.innerHTML = html;
-      paintAll(el);
+    const token = ++layerToken;
+    root.ownerDocument.querySelectorAll('[data-layers]').forEach(async (el) => {
+      const next = document.createElement('div');
+      next.innerHTML = html;
+      // Show the loading state only if drawing takes a moment, so quick swaps don't flicker.
+      const busy = el.children.length ? setTimeout(() => el.setAttribute('aria-busy', 'true'), 150) : null;
+      await Promise.all(paintAll(next));
+      clearTimeout(busy);
+      if (token !== layerToken) return;
+      el.replaceChildren(...next.childNodes);
+      el.removeAttribute('aria-busy');
     });
     root.querySelector('[data-empty]').hidden = !!state.model;
     root.querySelector('[data-layers-main]').setAttribute('role', 'img');
@@ -205,7 +217,7 @@ export default function montagem(root) {
       ? `<canvas width="1000" height="1000" data-galao-canvas data-mask="${url(l.mask)}" data-photo="${upl(encodeURI(l.galao.photo))}" data-crop="${l.galao.crop.join(',')}" class="absolute inset-0 h-full w-full" style="z-index:${i + 1}"></canvas>`
       : l.swatch
       ? `<canvas width="1000" height="1000" data-fabric-canvas data-shade="${url(l.shade)}" data-swatch="${upl(l.swatch)}" class="absolute inset-0 h-full w-full" style="z-index:${i + 1}"></canvas>`
-      : `<img src="${url(l.src)}" alt="" class="absolute inset-0 h-full w-full object-contain${l.bare ? ' dea-bare' : ''}" style="z-index:${i + 1}" ${i ? 'loading="lazy"' : ''}>`)).join('');
+      : `<img src="${url(l.src)}" alt="" class="absolute inset-0 h-full w-full object-contain${l.bare ? ' dea-bare' : ''}" style="z-index:${i + 1}">`)).join('');
 
   const titles = { model: 'Modelo', fabric: 'Tecido', orphrey: 'Galão', placement: 'Posição', medallion: 'Medalhão', front: 'Frente', back: 'Costas' };
   const summaryText = () => ORDER.filter((k) => chosen(k)).map((k) => `${titles[k]}: ${chosen(k).label}`).join(' · ');
