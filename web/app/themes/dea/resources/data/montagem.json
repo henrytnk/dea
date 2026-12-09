@@ -1,0 +1,1384 @@
+{
+ "base": "https://www.deaparamentos.com.br/wp-content/themes/flatsome-child/plugin-casula/",
+ "options": {
+  "model": [
+   {
+    "id": "model-1",
+    "label": "Casula",
+    "src": "assets/images/models/01-big.png",
+    "thumb": "assets/images/models/model-01.jpg"
+   },
+   {
+    "id": "model-2",
+    "label": "Dalmática",
+    "src": "assets/images/models/02-big.png",
+    "thumb": "assets/images/models/model-02.jpg"
+   }
+  ],
+  "fabric": {
+   "model-1": [
+    {
+     "id": "fabric-1",
+     "label": "Preto",
+     "src": "assets/images/fabric/model-1/01-oxpreto-ca.png",
+     "thumb": "assets/images/fabric/model-1/01-oxpreto.png"
+    },
+    {
+     "id": "fabric-2",
+     "label": "Verde",
+     "src": "assets/images/fabric/model-1/02-oxverde-ca.png",
+     "thumb": "assets/images/fabric/model-1/02-oxverde.png"
+    },
+    {
+     "id": "fabric-3",
+     "label": "Pérola",
+     "src": "assets/images/fabric/model-1/03-oxperola-ca.png",
+     "thumb": "assets/images/fabric/model-1/03-oxperola.png"
+    },
+    {
+     "id": "fabric-4",
+     "label": "Rosa",
+     "src": "assets/images/fabric/model-1/04-oxrosa-ca.png",
+     "thumb": "assets/images/fabric/model-1/04-oxrosa.png"
+    },
+    {
+     "id": "fabric-5",
+     "label": "Roxo",
+     "src": "assets/images/fabric/model-1/05-oxroxo-ca.png",
+     "thumb": "assets/images/fabric/model-1/05-oxroxo.png"
+    },
+    {
+     "id": "fabric-6",
+     "label": "Vermelho",
+     "src": "assets/images/fabric/model-1/06-oxvermelho-ca.png",
+     "thumb": "assets/images/fabric/model-1/06-oxvermelho.png"
+    }
+   ],
+   "model-2": [
+    {
+     "id": "fabric-7",
+     "label": "Preto",
+     "src": "assets/images/fabric/model-2/01-oxpreto-da.png",
+     "thumb": "assets/images/fabric/model-2/01-oxpreto.png"
+    },
+    {
+     "id": "fabric-8",
+     "label": "Verde",
+     "src": "assets/images/fabric/model-2/02-oxverde-da.png",
+     "thumb": "assets/images/fabric/model-2/02-oxverde.png"
+    },
+    {
+     "id": "fabric-9",
+     "label": "Pérola",
+     "src": "assets/images/fabric/model-2/03-oxperola-da.png",
+     "thumb": "assets/images/fabric/model-2/03-oxperola.png"
+    },
+    {
+     "id": "fabric-10",
+     "label": "Rosa",
+     "src": "assets/images/fabric/model-2/04-oxrosa-da.png",
+     "thumb": "assets/images/fabric/model-2/04-oxrosa.png"
+    },
+    {
+     "id": "fabric-11",
+     "label": "Roxo",
+     "src": "assets/images/fabric/model-2/05-oxroxo-da.png",
+     "thumb": "assets/images/fabric/model-2/05-oxroxo.png"
+    },
+    {
+     "id": "fabric-12",
+     "label": "Vermelho",
+     "src": "assets/images/fabric/model-2/06-oxvermelho-da.png",
+     "thumb": "assets/images/fabric/model-2/06-oxvermelho.png"
+    }
+   ]
+  },
+  "orphrey": {
+   "model-1": [
+    {
+     "label": "Clássico",
+     "options": [
+      {
+       "id": "orphrey-1",
+       "label": "Clássico 1",
+       "src": "assets/images/orphrey/casula/clas-1.png",
+       "thumb": "assets/images/orphrey/casula/clas-1-min.png"
+      },
+      {
+       "id": "orphrey-2",
+       "label": "Clássico 2",
+       "src": "assets/images/orphrey/casula/clas-2.png",
+       "thumb": "assets/images/orphrey/casula/clas-2-min.png"
+      },
+      {
+       "id": "orphrey-3",
+       "label": "Clássico 3",
+       "src": "assets/images/orphrey/casula/clas-3.png",
+       "thumb": "assets/images/orphrey/casula/clas-3-min.png"
+      },
+      {
+       "id": "orphrey-4",
+       "label": "Clássico 4",
+       "src": "assets/images/orphrey/casula/clas-4.png",
+       "thumb": "assets/images/orphrey/casula/clas-4-min.png"
+      },
+      {
+       "id": "orphrey-5",
+       "label": "Clássico 5",
+       "src": "assets/images/orphrey/casula/clas-5.png",
+       "thumb": "assets/images/orphrey/casula/clas-5-min.png"
+      }
+     ]
+    },
+    {
+     "label": "Losango",
+     "options": [
+      {
+       "id": "orphrey-6",
+       "label": "Losango 1",
+       "src": "assets/images/orphrey/casula/los-1.png",
+       "thumb": "assets/images/orphrey/casula/los-1-min.png"
+      },
+      {
+       "id": "orphrey-7",
+       "label": "Losango 2",
+       "src": "assets/images/orphrey/casula/los-2.png",
+       "thumb": "assets/images/orphrey/casula/los-2-min.png"
+      },
+      {
+       "id": "orphrey-8",
+       "label": "Losango 3",
+       "src": "assets/images/orphrey/casula/los-3.png",
+       "thumb": "assets/images/orphrey/casula/los-3-min.png"
+      },
+      {
+       "id": "orphrey-9",
+       "label": "Losango 4",
+       "src": "assets/images/orphrey/casula/los-4.png",
+       "thumb": "assets/images/orphrey/casula/los-4-min.png"
+      },
+      {
+       "id": "orphrey-10",
+       "label": "Losango 5",
+       "src": "assets/images/orphrey/casula/los-5.png",
+       "thumb": "assets/images/orphrey/casula/los-5-min.png"
+      }
+     ]
+    },
+    {
+     "label": "Seta",
+     "options": [
+      {
+       "id": "orphrey-11",
+       "label": "Seta 1",
+       "src": "assets/images/orphrey/casula/set-1.png",
+       "thumb": "assets/images/orphrey/casula/set-1-min.png"
+      },
+      {
+       "id": "orphrey-12",
+       "label": "Seta 2",
+       "src": "assets/images/orphrey/casula/set-2.png",
+       "thumb": "assets/images/orphrey/casula/set-2-min.png"
+      },
+      {
+       "id": "orphrey-13",
+       "label": "Seta 3",
+       "src": "assets/images/orphrey/casula/set-3.png",
+       "thumb": "assets/images/orphrey/casula/set-3-min.png"
+      },
+      {
+       "id": "orphrey-14",
+       "label": "Seta 4",
+       "src": "assets/images/orphrey/casula/set-4.png",
+       "thumb": "assets/images/orphrey/casula/set-4-min.png"
+      },
+      {
+       "id": "orphrey-15",
+       "label": "Seta 5",
+       "src": "assets/images/orphrey/casula/set-5.png",
+       "thumb": "assets/images/orphrey/casula/set-5-min.png"
+      }
+     ]
+    },
+    {
+     "label": "Art",
+     "options": [
+      {
+       "id": "orphrey-16",
+       "label": "Art 1",
+       "src": "assets/images/orphrey/casula/art-1.png",
+       "thumb": "assets/images/orphrey/casula/art-1-min.png"
+      },
+      {
+       "id": "orphrey-17",
+       "label": "Art 2",
+       "src": "assets/images/orphrey/casula/art-2.png",
+       "thumb": "assets/images/orphrey/casula/art-2-min.png"
+      },
+      {
+       "id": "orphrey-18",
+       "label": "Art 3",
+       "src": "assets/images/orphrey/casula/art-3.png",
+       "thumb": "assets/images/orphrey/casula/art-3-min.png"
+      },
+      {
+       "id": "orphrey-19",
+       "label": "Art 4",
+       "src": "assets/images/orphrey/casula/art-4.png",
+       "thumb": "assets/images/orphrey/casula/art-4-min.png"
+      }
+     ]
+    }
+   ],
+   "model-2": [
+    {
+     "label": "Clássico",
+     "options": [
+      {
+       "id": "orphrey-21",
+       "label": "Clássico 1",
+       "src": "assets/images/orphrey/dalmatica/clas-1a.png",
+       "thumb": "assets/images/orphrey/dalmatica/clas-1-min.png"
+      },
+      {
+       "id": "orphrey-22",
+       "label": "Clássico 2",
+       "src": "assets/images/orphrey/dalmatica/clas-2a.png",
+       "thumb": "assets/images/orphrey/dalmatica/clas-2-min.png"
+      },
+      {
+       "id": "orphrey-23",
+       "label": "Clássico 3",
+       "src": "assets/images/orphrey/dalmatica/clas-3a.png",
+       "thumb": "assets/images/orphrey/dalmatica/clas-3-min.png"
+      },
+      {
+       "id": "orphrey-24",
+       "label": "Clássico 4",
+       "src": "assets/images/orphrey/dalmatica/clas-4a.png",
+       "thumb": "assets/images/orphrey/dalmatica/clas-4-min.png"
+      },
+      {
+       "id": "orphrey-25",
+       "label": "Clássico 5",
+       "src": "assets/images/orphrey/dalmatica/clas-5a.png",
+       "thumb": "assets/images/orphrey/dalmatica/clas-5-min.png"
+      }
+     ]
+    },
+    {
+     "label": "Losango",
+     "options": [
+      {
+       "id": "orphrey-26",
+       "label": "Losango 1",
+       "src": "assets/images/orphrey/dalmatica/los-1a.png",
+       "thumb": "assets/images/orphrey/dalmatica/los-1-min.png"
+      },
+      {
+       "id": "orphrey-27",
+       "label": "Losango 2",
+       "src": "assets/images/orphrey/dalmatica/los-2a.png",
+       "thumb": "assets/images/orphrey/dalmatica/los-2-min.png"
+      },
+      {
+       "id": "orphrey-28",
+       "label": "Losango 3",
+       "src": "assets/images/orphrey/dalmatica/los-3a.png",
+       "thumb": "assets/images/orphrey/dalmatica/los-3-min.png"
+      },
+      {
+       "id": "orphrey-29",
+       "label": "Losango 4",
+       "src": "assets/images/orphrey/dalmatica/los-4a.png",
+       "thumb": "assets/images/orphrey/dalmatica/los-4-min.png"
+      },
+      {
+       "id": "orphrey-30",
+       "label": "Losango 5",
+       "src": "assets/images/orphrey/dalmatica/los-5a.png",
+       "thumb": "assets/images/orphrey/dalmatica/los-5-min.png"
+      }
+     ]
+    },
+    {
+     "label": "Seta",
+     "options": [
+      {
+       "id": "orphrey-31",
+       "label": "Seta 1",
+       "src": "assets/images/orphrey/dalmatica/set-1a.png",
+       "thumb": "assets/images/orphrey/dalmatica/set-1-min.png"
+      },
+      {
+       "id": "orphrey-32",
+       "label": "Seta 2",
+       "src": "assets/images/orphrey/dalmatica/set-2a.png",
+       "thumb": "assets/images/orphrey/dalmatica/set-2-min.png"
+      },
+      {
+       "id": "orphrey-33",
+       "label": "Seta 3",
+       "src": "assets/images/orphrey/dalmatica/set-3a.png",
+       "thumb": "assets/images/orphrey/dalmatica/set-3-min.png"
+      },
+      {
+       "id": "orphrey-34",
+       "label": "Seta 4",
+       "src": "assets/images/orphrey/dalmatica/set-4a.png",
+       "thumb": "assets/images/orphrey/dalmatica/set-4-min.png"
+      },
+      {
+       "id": "orphrey-35",
+       "label": "Seta 5",
+       "src": "assets/images/orphrey/dalmatica/set-5a.png",
+       "thumb": "assets/images/orphrey/dalmatica/set-5-min.png"
+      }
+     ]
+    },
+    {
+     "label": "Art",
+     "options": [
+      {
+       "id": "orphrey-36",
+       "label": "Art 1",
+       "src": "assets/images/orphrey/dalmatica/art-1a.png",
+       "thumb": "assets/images/orphrey/dalmatica/art-1-min.png"
+      },
+      {
+       "id": "orphrey-37",
+       "label": "Art 2",
+       "src": "assets/images/orphrey/dalmatica/art-2a.png",
+       "thumb": "assets/images/orphrey/dalmatica/art-2-min.png"
+      },
+      {
+       "id": "orphrey-38",
+       "label": "Art 3",
+       "src": "assets/images/orphrey/dalmatica/art-3a.png",
+       "thumb": "assets/images/orphrey/dalmatica/art-3-min.png"
+      },
+      {
+       "id": "orphrey-39",
+       "label": "Art 4",
+       "src": "assets/images/orphrey/dalmatica/art-4a.png",
+       "thumb": "assets/images/orphrey/dalmatica/art-4-min.png"
+      }
+     ]
+    }
+   ]
+  },
+  "placement": {
+   "orphrey-1": [
+    {
+     "id": "placement-1",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/classico/clas1-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-2",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/classico/clas1-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-3",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/classico/clas1-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-2": [
+    {
+     "id": "placement-4",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/classico/clas2-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-5",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/classico/clas2-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-6",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/classico/clas2-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-3": [
+    {
+     "id": "placement-7",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/classico/clas3-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-8",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/classico/clas3-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-9",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/classico/clas3-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-4": [
+    {
+     "id": "placement-10",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/classico/clas4-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-11",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/classico/clas4-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-12",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/classico/clas4-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-5": [
+    {
+     "id": "placement-13",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/classico/clas5-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-14",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/classico/clas5-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-15",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/classico/clas5-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-6": [
+    {
+     "id": "placement-16",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/losango/los1-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-17",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/losango/los1-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-18",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/losango/los1-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-7": [
+    {
+     "id": "placement-19",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/losango/los2-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-20",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/losango/los2-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-21",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/losango/los2-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-8": [
+    {
+     "id": "placement-22",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/losango/los3-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-23",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/losango/los3-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-24",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/losango/los3-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-9": [
+    {
+     "id": "placement-25",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/losango/los4-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-26",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/losango/los4-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-27",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/losango/los4-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-10": [
+    {
+     "id": "placement-28",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/losango/los5-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-29",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/losango/los5-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-30",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/losango/los5-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-11": [
+    {
+     "id": "placement-31",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/seta/set1-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-32",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/seta/set1-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-33",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/seta/set1-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-12": [
+    {
+     "id": "placement-34",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/seta/set2-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-35",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/seta/set2-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-36",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/seta/set2-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-13": [
+    {
+     "id": "placement-37",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/seta/set3-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-38",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/seta/set3-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-39",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/seta/set3-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-14": [
+    {
+     "id": "placement-40",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/seta/set4-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-41",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/seta/set4-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-42",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/seta/set4-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-15": [
+    {
+     "id": "placement-43",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/seta/set5-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-44",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/seta/set5-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-45",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/seta/set5-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-16": [
+    {
+     "id": "placement-46",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/art/art1-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-47",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/art/art1-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-48",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/art/art1-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-17": [
+    {
+     "id": "placement-49",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/art/art2-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-50",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/art/art2-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-51",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/art/art2-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-18": [
+    {
+     "id": "placement-52",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/art/art3-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-53",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/art/art3-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-54",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/art/art3-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-19": [
+    {
+     "id": "placement-55",
+     "label": "Posição 1",
+     "src": "assets/images/placement/casula/art/art4-tipo1.png",
+     "thumb": "assets/images/placement/modelos/tipo-1.png"
+    },
+    {
+     "id": "placement-56",
+     "label": "Posição 2",
+     "src": "assets/images/placement/casula/art/art4-tipo2.png",
+     "thumb": "assets/images/placement/modelos/tipo-2.png"
+    },
+    {
+     "id": "placement-57",
+     "label": "Posição 3",
+     "src": "assets/images/placement/casula/art/art4-tipo3.png",
+     "thumb": "assets/images/placement/modelos/tipo-3.png"
+    }
+   ],
+   "orphrey-21": [
+    {
+     "id": "placement-61",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/clas-1a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-62",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/clas-1b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-63",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-22": [
+    {
+     "id": "placement-64",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/clas-2a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-65",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/clas-2b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-66",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-23": [
+    {
+     "id": "placement-67",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/clas-3a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-68",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/clas-3b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-69",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-24": [
+    {
+     "id": "placement-70",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/clas-4a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-71",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/clas-4b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-72",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-25": [
+    {
+     "id": "placement-73",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/clas-5a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-74",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/clas-5b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-75",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-26": [
+    {
+     "id": "placement-76",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/los-1a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-77",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/los-1b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-78",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-27": [
+    {
+     "id": "placement-79",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/los-2a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-80",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/los-2b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-81",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-28": [
+    {
+     "id": "placement-82",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/los-3a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-83",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/los-3b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-84",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-29": [
+    {
+     "id": "placement-85",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/los-4a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-86",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/los-4b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-87",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-30": [
+    {
+     "id": "placement-88",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/los-5a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-89",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/los-5b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-90",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-31": [
+    {
+     "id": "placement-91",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/set-1a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-92",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/set-1b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-93",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-32": [
+    {
+     "id": "placement-94",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/set-2a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-95",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/set-2b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-96",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-33": [
+    {
+     "id": "placement-97",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/set-3a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-98",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/set-3b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-99",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-34": [
+    {
+     "id": "placement-100",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/set-4a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-101",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/set-4b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-102",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-35": [
+    {
+     "id": "placement-103",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/set-5a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-104",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/set-5b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-105",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-36": [
+    {
+     "id": "placement-106",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/art-1a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-107",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/art-1b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-108",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-37": [
+    {
+     "id": "placement-109",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/art-2a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-110",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/art-2b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-111",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-38": [
+    {
+     "id": "placement-112",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/art-3a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-113",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/art-3b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-114",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ],
+   "orphrey-39": [
+    {
+     "id": "placement-115",
+     "label": "Posição 1",
+     "src": "assets/images/placement/dalmatica/art-4a.png",
+     "thumb": "assets/images/placement/modelos/tipo-1d.png"
+    },
+    {
+     "id": "placement-116",
+     "label": "Posição 2",
+     "src": "assets/images/placement/dalmatica/art-4b.png",
+     "thumb": "assets/images/placement/modelos/tipo-2d.png"
+    },
+    {
+     "id": "placement-117",
+     "label": "Posição 3",
+     "src": "",
+     "thumb": "assets/images/placement/modelos/tipo-3d.png"
+    }
+   ]
+  },
+  "medallion": {
+   "groups": [
+    {
+     "label": "Canção Nova",
+     "options": [
+      {
+       "id": "medallion-color-1",
+       "label": "Canção Nova · Branco",
+       "src": "assets/images/medallion-color/cancaonova/cn1.png",
+       "thumb": "assets/images/medallion-color/cancaonova/cn1-min.png",
+       "short": "Branco"
+      },
+      {
+       "id": "medallion-color-2",
+       "label": "Canção Nova · Verde",
+       "src": "assets/images/medallion-color/cancaonova/cn2.png",
+       "thumb": "assets/images/medallion-color/cancaonova/cn2-min.png",
+       "short": "Verde"
+      },
+      {
+       "id": "medallion-color-3",
+       "label": "Canção Nova · Vermelho",
+       "src": "assets/images/medallion-color/cancaonova/cn3.png",
+       "thumb": "assets/images/medallion-color/cancaonova/cn3-min.png",
+       "short": "Vermelho"
+      },
+      {
+       "id": "medallion-color-4",
+       "label": "Canção Nova · Roxo",
+       "src": "assets/images/medallion-color/cancaonova/cn4.png",
+       "thumb": "assets/images/medallion-color/cancaonova/cn4-min.png",
+       "short": "Roxo"
+      },
+      {
+       "id": "medallion-color-5",
+       "label": "Canção Nova · Marfim",
+       "src": "assets/images/medallion-color/cancaonova/cn5.png",
+       "thumb": "assets/images/medallion-color/cancaonova/cn5-min.png",
+       "short": "Marfim"
+      },
+      {
+       "id": "medallion-color-6",
+       "label": "Canção Nova · Rosa",
+       "src": "assets/images/medallion-color/cancaonova/cn6.png",
+       "thumb": "assets/images/medallion-color/cancaonova/cn6-min.png",
+       "short": "Rosa"
+      }
+     ]
+    },
+    {
+     "label": "Oval",
+     "options": [
+      {
+       "id": "medallion-color-7",
+       "label": "Oval · Branco",
+       "src": "assets/images/medallion-color/oval/oval1.png",
+       "thumb": "assets/images/medallion-color/oval/oval1-min.png",
+       "short": "Branco"
+      },
+      {
+       "id": "medallion-color-8",
+       "label": "Oval · Verde",
+       "src": "assets/images/medallion-color/oval/oval2.png",
+       "thumb": "assets/images/medallion-color/oval/oval2-min.png",
+       "short": "Verde"
+      },
+      {
+       "id": "medallion-color-9",
+       "label": "Oval · Vermelho",
+       "src": "assets/images/medallion-color/oval/oval3.png",
+       "thumb": "assets/images/medallion-color/oval/oval3-min.png",
+       "short": "Vermelho"
+      },
+      {
+       "id": "medallion-color-10",
+       "label": "Oval · Roxo",
+       "src": "assets/images/medallion-color/oval/oval4.png",
+       "thumb": "assets/images/medallion-color/oval/oval4-min.png",
+       "short": "Roxo"
+      },
+      {
+       "id": "medallion-color-11",
+       "label": "Oval · Marfim",
+       "src": "assets/images/medallion-color/oval/oval5.png",
+       "thumb": "assets/images/medallion-color/oval/oval5-min.png",
+       "short": "Marfim"
+      },
+      {
+       "id": "medallion-color-12",
+       "label": "Oval · Rosa",
+       "src": "assets/images/medallion-color/oval/oval6.png",
+       "thumb": "assets/images/medallion-color/oval/oval6-min.png",
+       "short": "Rosa"
+      }
+     ]
+    },
+    {
+     "label": "Quinas",
+     "options": [
+      {
+       "id": "medallion-color-13",
+       "label": "Quinas · Branco",
+       "src": "assets/images/medallion-color/quinas/quinas1.png",
+       "thumb": "assets/images/medallion-color/quinas/quinas1-min.png",
+       "short": "Branco"
+      },
+      {
+       "id": "medallion-color-14",
+       "label": "Quinas · Verde",
+       "src": "assets/images/medallion-color/quinas/quinas2.png",
+       "thumb": "assets/images/medallion-color/quinas/quinas2-min.png",
+       "short": "Verde"
+      },
+      {
+       "id": "medallion-color-15",
+       "label": "Quinas · Vermelho",
+       "src": "assets/images/medallion-color/quinas/quinas3.png",
+       "thumb": "assets/images/medallion-color/quinas/quinas3-min.png",
+       "short": "Vermelho"
+      },
+      {
+       "id": "medallion-color-16",
+       "label": "Quinas · Roxo",
+       "src": "assets/images/medallion-color/quinas/quinas4.png",
+       "thumb": "assets/images/medallion-color/quinas/quinas4-min.png",
+       "short": "Roxo"
+      },
+      {
+       "id": "medallion-color-17",
+       "label": "Quinas · Marfim",
+       "src": "assets/images/medallion-color/quinas/quinas5.png",
+       "thumb": "assets/images/medallion-color/quinas/quinas5-min.png",
+       "short": "Marfim"
+      },
+      {
+       "id": "medallion-color-18",
+       "label": "Quinas · Rosa",
+       "src": "assets/images/medallion-color/quinas/quinas6.png",
+       "thumb": "assets/images/medallion-color/quinas/quinas6-min.png",
+       "short": "Rosa"
+      }
+     ]
+    }
+   ],
+   "none": {
+    "id": "medallion-color-19",
+    "label": "Sem medalhão",
+    "src": "",
+    "thumb": "assets/images/medallion-color/md00-min.png"
+   }
+  },
+  "front": [
+   {
+    "id": "medallion-front-1",
+    "label": "Cordeiro",
+    "src": "assets/images/medallion-front/med1.png",
+    "thumb": "assets/images/medallion-front/med1-min.png"
+   },
+   {
+    "id": "medallion-front-2",
+    "label": "Cruz florenciada",
+    "src": "assets/images/medallion-front/med2.png",
+    "thumb": "assets/images/medallion-front/med2-min.png"
+   },
+   {
+    "id": "medallion-front-3",
+    "label": "Espírito Santo",
+    "src": "assets/images/medallion-front/med3.png",
+    "thumb": "assets/images/medallion-front/med3-min.png"
+   },
+   {
+    "id": "medallion-front-4",
+    "label": "IHS",
+    "src": "assets/images/medallion-front/med4.png",
+    "thumb": "assets/images/medallion-front/med4-min.png"
+   },
+   {
+    "id": "medallion-front-5",
+    "label": "Ave Maria",
+    "src": "assets/images/medallion-front/med5.png",
+    "thumb": "assets/images/medallion-front/med5-min.png"
+   },
+   {
+    "id": "medallion-front-6",
+    "label": "Pelicano",
+    "src": "assets/images/medallion-front/med6.png",
+    "thumb": "assets/images/medallion-front/med6-min.png"
+   },
+   {
+    "id": "medallion-front-7",
+    "label": "Chi-Rho",
+    "src": "assets/images/medallion-front/med7.png",
+    "thumb": "assets/images/medallion-front/med7-min.png"
+   },
+   {
+    "id": "medallion-front-8",
+    "label": "Sem símbolo",
+    "src": "",
+    "thumb": "assets/images/medallion-front/med00-min.png"
+   }
+  ],
+  "back": [
+   {
+    "id": "medallion-back-1",
+    "label": "Cordeiro",
+    "src": "assets/images/medallion-back/med1.png",
+    "thumb": "assets/images/medallion-back/med1-min.png"
+   },
+   {
+    "id": "medallion-back-2",
+    "label": "Cruz florenciada",
+    "src": "assets/images/medallion-back/med2.png",
+    "thumb": "assets/images/medallion-back/med2-min.png"
+   },
+   {
+    "id": "medallion-back-3",
+    "label": "Espírito Santo",
+    "src": "assets/images/medallion-back/med3.png",
+    "thumb": "assets/images/medallion-back/med3-min.png"
+   },
+   {
+    "id": "medallion-back-4",
+    "label": "IHS",
+    "src": "assets/images/medallion-back/med4.png",
+    "thumb": "assets/images/medallion-back/med4-min.png"
+   },
+   {
+    "id": "medallion-back-5",
+    "label": "Ave Maria",
+    "src": "assets/images/medallion-back/med5.png",
+    "thumb": "assets/images/medallion-back/med5-min.png"
+   },
+   {
+    "id": "medallion-back-6",
+    "label": "Pelicano",
+    "src": "assets/images/medallion-back/med6.png",
+    "thumb": "assets/images/medallion-back/med6-min.png"
+   },
+   {
+    "id": "medallion-back-7",
+    "label": "Chi-Rho",
+    "src": "assets/images/medallion-back/med7.png",
+    "thumb": "assets/images/medallion-back/med7-min.png"
+   },
+   {
+    "id": "medallion-back-8",
+    "label": "Sem símbolo",
+    "src": "assets/images/medallion-back/med00.png",
+    "thumb": "assets/images/medallion-back/med00-min.png"
+   }
+  ]
+ }
+}

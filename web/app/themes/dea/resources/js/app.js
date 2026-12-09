@@ -1,4 +1,7 @@
 import.meta.glob(['../images/**', '../fonts/**']);
+import montagem from './montagem';
+
+document.querySelectorAll('[data-montagem]').forEach((el) => montagem(el));
 
 // Mobile drawer
 const drawer = document.querySelector('[data-drawer]');

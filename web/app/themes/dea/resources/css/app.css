@@ -302,4 +302,29 @@
   .dea-cf7 .wpcf7-not-valid-tip { @apply mt-1 text-xs text-danger; }
 }
 
+/* Montagem Express builder */
+@layer components {
+  .dea-label { @apply text-sm font-medium text-ink-soft; }
+  .dea-step[data-locked] { @apply opacity-55; }
+  .dea-step[data-locked] [data-step-toggle] { @apply cursor-not-allowed; }
+  .dea-step[data-open] { @apply border-gold-soft shadow-[0_24px_50px_-36px_rgba(14,23,72,.5)]; }
+  .dea-step[data-open] .dea-step-chevron { @apply rotate-180 text-ink; }
+  .dea-step-num { @apply grid size-10 shrink-0 place-items-center rounded-full border border-line-strong bg-white font-sans text-[15px] font-semibold text-ink-soft transition; }
+  .dea-step[data-open] .dea-step-num { @apply border-navy bg-navy text-white; }
+  .dea-step[data-done]:not([data-open]) .dea-step-num { @apply border-gold-soft bg-gold-soft text-navy; }
+  .dea-step[data-done] [data-step-value] { @apply font-medium text-ink-soft; }
+  .dea-tile { @apply flex flex-col items-center gap-2 text-center; }
+  .dea-tile-img { @apply relative block aspect-square w-full overflow-hidden rounded-2xl bg-sand p-1.5 ring-1 ring-line transition duration-200; }
+  .dea-tile:hover .dea-tile-img { @apply -translate-y-0.5 ring-gold-soft; }
+  .dea-tile[aria-pressed=true] .dea-tile-img { @apply bg-white ring-2 ring-gold-soft; }
+  .dea-tile-check { @apply absolute right-1.5 top-1.5 hidden size-6 place-items-center rounded-full bg-navy p-1 text-gold-soft; }
+  .dea-tile[aria-pressed=true] .dea-tile-check { @apply grid; }
+  .dea-tile-label { @apply text-xs leading-tight text-ink-soft; }
+  .dea-bare { filter: grayscale(1) brightness(1.55) contrast(.9); opacity: .9; }
+  .dea-ribbon { @apply block h-[86%] w-[30px] bg-repeat-y shadow-[0_6px_14px_-6px_rgb(14_23_72/.45)] ring-1 ring-black/10; background-size: 30px auto; background-position: center top; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%); }
+  .dea-tile-icon { @apply block h-full w-full rounded-xl bg-[linear-gradient(160deg,#fff,#eef1f7)] p-[8%] transition duration-300; }
+  .dea-tile:hover .dea-tile-icon { @apply scale-[1.04]; }
+  .dea-tile[aria-pressed=true] .dea-tile-label { @apply font-semibold text-ink; }
+}
+
 .has-buybar .dea-wa-float { bottom: 5.5rem; }
