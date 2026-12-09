@@ -148,7 +148,7 @@ function dea_term_and_children(string $slug): array
 /**
  * Button labels used on the live store.
  */
-add_filter('woocommerce_product_single_add_to_cart_text', fn () => 'Comprar');
+add_filter('woocommerce_product_single_add_to_cart_text', fn () => 'Adicionar ao orçamento');
 add_filter('woocommerce_product_add_to_cart_text', fn () => 'Ver detalhes');
 
 /**

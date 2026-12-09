@@ -23,6 +23,13 @@
     'filter' => '<path d="M4 6h16M7 12h10M10 18h4"/>',
     'ruler' => '<path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
     'cross' => '<path d="M12 3v18M7 8h10"/>',
+    'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    'minus' => '<path d="M5 12h14"/>',
+    'plus' => '<path d="M12 5v14M5 12h14"/>',
+    'chevron-left' => '<path d="m15 6-6 6 6 6"/>',
+    'check' => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    'package' => '<path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+    'card' => '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
   ];
 @endphp
 <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{!! $paths[$name] ?? '' !!}</svg>

@@ -26,7 +26,7 @@
     @include('sections.footer')
 
     <a href="{{ $contacts['brasil']['whatsapp'] }}" target="_blank" rel="noopener"
-       class="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-lg shadow-black/20 transition hover:scale-105"
+       class="dea-wa-float fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-lg shadow-black/20 transition hover:scale-105"
        aria-label="Falar no WhatsApp">
       <x-icon name="whatsapp" class="size-7" />
     </a>

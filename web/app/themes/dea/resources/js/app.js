@@ -15,21 +15,106 @@ openBtn?.addEventListener('click', () => setDrawer(true));
 drawer?.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => setDrawer(false)));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) setDrawer(false); });
 
-// Product gallery thumbnails
+// Product gallery: thumbnails, arrows, counter
 document.querySelectorAll('[data-gallery]').forEach((gallery) => {
-  const slides = gallery.querySelectorAll('[data-gallery-slide]');
-  const thumbs = gallery.querySelectorAll('[data-gallery-thumb]');
-  thumbs.forEach((thumb) => thumb.addEventListener('click', () => {
-    const i = Number(thumb.dataset.galleryThumb);
-    slides.forEach((s, n) => s.classList.toggle('hidden', n !== i));
-    thumbs.forEach((t, n) => {
-      t.setAttribute('aria-selected', String(n === i));
-      t.classList.toggle('ring-2', n === i);
-      t.classList.toggle('ring-ink', n === i);
-      t.classList.toggle('opacity-70', n !== i);
-    });
-  }));
+  const slides = [...gallery.querySelectorAll('[data-gallery-slide]')];
+  const thumbs = [...gallery.querySelectorAll('[data-gallery-thumb]')];
+  const current = gallery.querySelector('[data-gallery-current]');
+  let index = 0;
+  const show = (i) => {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => { s.classList.toggle('hidden', n !== index); s.classList.toggle('block', n === index); });
+    thumbs.forEach((t, n) => t.setAttribute('aria-selected', String(n === index)));
+    thumbs[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (current) current.textContent = String(index + 1);
+  };
+  thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.galleryThumb))));
+  gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => show(index - 1));
+  gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => show(index + 1));
 });
+
+// Product options as buttons (keeps the real select in sync for WooCommerce)
+const buy = document.querySelector('.dea-buy');
+if (buy) {
+  const $ = window.jQuery;
+  buy.querySelectorAll('table.variations select').forEach((select) => {
+    const label = buy.querySelector(`label[for="${select.id}"]`);
+    const chosen = document.createElement('span');
+    chosen.className = 'dea-chosen';
+    label?.append(chosen);
+    const group = document.createElement('div');
+    group.className = 'dea-swatches';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', label?.textContent.trim() || 'Opções');
+    select.classList.add('dea-hidden');
+    select.setAttribute('tabindex', '-1');
+    select.after(group);
+
+    const render = () => {
+      group.replaceChildren(...[...select.options].filter((o) => o.value).map((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dea-swatch';
+        b.textContent = o.textContent;
+        b.disabled = o.disabled;
+        b.setAttribute('aria-pressed', String(select.value === o.value));
+        b.addEventListener('click', () => {
+          select.value = select.value === o.value ? '' : o.value;
+          $ ? $(select).trigger('change') : select.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        return b;
+      }));
+      chosen.textContent = select.value ? select.selectedOptions[0]?.textContent : '';
+    };
+    render();
+    select.addEventListener('change', render);
+    if ($) $(select).closest('form').on('woocommerce_update_variation_values reset_data found_variation', () => setTimeout(render));
+  });
+
+  // Hint under a disabled button
+  const button = buy.querySelector('.single_add_to_cart_button');
+  if (button && buy.querySelector('table.variations')) {
+    const hint = document.createElement('p');
+    hint.className = 'dea-hint';
+    hint.textContent = 'Escolha as opções acima para adicionar ao orçamento.';
+    button.closest('.woocommerce-variation-add-to-cart')?.after(hint);
+    const sync = () => { hint.hidden = !button.classList.contains('disabled'); };
+    new MutationObserver(sync).observe(button, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  }
+
+  // Quantity stepper
+  buy.querySelectorAll('.quantity').forEach((q) => {
+    const input = q.querySelector('input.qty');
+    if (!input || input.type === 'hidden') return;
+    const make = (dir, text) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dea-qty-btn';
+      b.setAttribute('aria-label', dir > 0 ? 'Aumentar quantidade' : 'Diminuir quantidade');
+      b.innerHTML = `<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${text}</svg>`;
+      b.addEventListener('click', () => {
+        const min = Number(input.min) || 1;
+        const max = Number(input.max) || Infinity;
+        input.value = String(Math.min(max, Math.max(min, (Number(input.value) || min) + dir)));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      return b;
+    };
+    q.prepend(make(-1, '<path d="M5 12h14"/>'));
+    q.append(make(1, '<path d="M12 5v14M5 12h14"/>'));
+  });
+
+  // Mobile buy bar shows once the buy box scrolls out of view
+  const bar = document.querySelector('[data-buybar]');
+  if (bar && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      const show = !e.isIntersecting && e.boundingClientRect.top < 0;
+      bar.classList.toggle('translate-y-full', !show);
+      document.documentElement.classList.toggle('has-buybar', show);
+    }).observe(buy);
+  }
+}
 
 // Gentle reveal on scroll
 const items = document.querySelectorAll('.reveal');

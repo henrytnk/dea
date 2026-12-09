@@ -112,19 +112,42 @@
   .woocommerce button.button.alt, .woocommerce a.button.alt { @apply btn-gold; }
 
   /* Variation form on single product */
-  .dea-buy table.variations { @apply w-full mb-4; }
+  .dea-buy table.variations { @apply w-full mb-2; }
+  .dea-buy table.variations tr { @apply block mb-5; }
   .dea-buy table.variations th, .dea-buy table.variations td { @apply block p-0 text-left; }
-  .dea-buy table.variations label { @apply text-xs font-semibold uppercase tracking-wider text-ink-soft; }
-  .dea-buy table.variations td.value { @apply mt-2 mb-4; }
-  .dea-buy table.variations select { @apply w-full rounded-lg border border-line-strong bg-white px-4 py-3; }
-  .dea-buy .reset_variations { @apply mt-2 inline-block text-xs text-muted link-underline; }
-  .dea-buy .woocommerce-variation-price { @apply mb-3 text-xl; }
+  .dea-buy table.variations label { @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-ink; }
+  .dea-buy table.variations label .dea-chosen { @apply ml-2 font-medium normal-case tracking-normal text-muted before:mr-2 before:text-line-strong before:content-['|'] empty:hidden; }
+  .dea-buy table.variations td.value { @apply mt-3; }
+  .dea-buy table.variations select { @apply w-full rounded-xl border border-line-strong bg-white px-4 py-3; }
+  .dea-buy table.variations select.dea-hidden { @apply sr-only; }
+  .dea-swatches { @apply flex flex-wrap gap-2; }
+  .dea-swatch { @apply min-h-11 min-w-12 cursor-pointer rounded-xl border border-line-strong bg-white px-4 text-sm text-ink transition hover:border-ink; }
+  .dea-swatch[aria-pressed="true"] { @apply border-ink bg-ink text-white; }
+  .dea-swatch:disabled { @apply cursor-not-allowed border-dashed text-muted line-through opacity-50 hover:border-line-strong; }
+  .dea-buy .reset_variations { @apply mt-3 inline-block text-xs text-muted link-underline; }
+  .dea-buy .single_variation_wrap { @apply border-t border-line pt-5; }
+  .dea-buy .woocommerce-variation-price { @apply mb-3 font-serif text-2xl text-ink; }
   .dea-buy .woocommerce-variation-availability { @apply text-sm text-muted mb-3; }
+  .dea-buy .woocommerce-variation-description { @apply text-sm text-ink-soft mb-3; }
   .dea-buy form.cart:not(.variations_form), .dea-buy .woocommerce-variation-add-to-cart { @apply flex flex-wrap items-stretch gap-3; }
-  .dea-buy .quantity input.qty { @apply h-12 w-20 rounded-full border border-line-strong bg-white text-center; }
-  .dea-buy .single_add_to_cart_button { @apply btn-dark flex-1 h-12; }
-  .dea-buy .single_add_to_cart_button.disabled { @apply opacity-40 cursor-not-allowed; }
+  .dea-buy .quantity { @apply flex h-13 items-center rounded-full border border-line-strong bg-white; }
+  .dea-buy .quantity input.qty { @apply h-full w-12 appearance-none border-0 bg-transparent text-center font-medium text-ink outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none; }
+  .dea-buy .dea-qty-btn { @apply grid size-11 cursor-pointer place-items-center rounded-full text-ink-soft transition hover:bg-sand hover:text-ink; }
+  .dea-buy .single_add_to_cart_button { @apply flex-1 h-13 text-[13px]; }
+  .dea-buy .single_add_to_cart_button.disabled { @apply cursor-not-allowed opacity-45; }
+  .dea-buy .dea-hint { @apply mt-3 flex items-center gap-2 text-xs text-muted; }
   .dea-buy .stock { @apply text-sm text-muted mb-3; }
+  .dea-buy .added_to_cart { @apply mt-3 block w-full text-center text-sm link-underline; }
+
+  .dea-wish .yith-add-to-wishlist-button-block, .dea-wish .yith-wcwl-add-to-wishlist { @apply m-0 h-full; }
+  .dea-wish button, .dea-wish a { @apply !m-0 grid !size-11 h-full min-h-11 cursor-pointer place-items-center !rounded-full !border !border-line-strong !bg-white !p-0 !text-ink !shadow-none transition hover:!border-ink sm:!size-12; }
+  .dea-wish .yith-wcwl-add-to-wishlist-button__label, .dea-wish .feedback, .dea-wish span:not(.yith-wcwl-icon-svg__wrapper) { @apply sr-only; }
+  .dea-wish svg { @apply !m-0 size-5; }
+
+  .dea-thumb[aria-selected="true"] { @apply ring-2 ring-ink; }
+  .dea-thumb[aria-selected="false"] { @apply opacity-60 hover:opacity-100; }
+  .dea-short p, .dea-short h1, .dea-short h2, .dea-short h3, .dea-short h4, .dea-short h5, .dea-short h6 { @apply mb-1 font-sans text-[14.5px] font-normal leading-relaxed text-ink-soft last:mb-0; }
+  .dea-short strong { @apply font-semibold text-ink; }
 
   .price del { @apply text-muted text-[0.85em] mr-2 font-normal; }
   .price ins { @apply no-underline; }
@@ -167,3 +190,5 @@
   .dea-cf7 input[type=submit] { @apply btn-dark; }
   .dea-cf7 .wpcf7-not-valid-tip { @apply mt-1 text-xs text-danger; }
 }
+
+.has-buybar .dea-wa-float { bottom: 5.5rem; }
