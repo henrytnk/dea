@@ -109,7 +109,15 @@
         <div id="comprar" class="dea-buy mt-8 rounded-3xl border border-line bg-white p-6 shadow-[0_24px_48px_-32px_rgba(14,23,72,.35)] sm:p-7">
           <?php woocommerce_template_single_add_to_cart(); ?>
 
-          <div class="mt-4 grid grid-cols-[1fr_auto] gap-3">
+          {{-- Custom quote, same as the live site: sends the product name to the quote form --}}
+          @if ($quotePage = get_page_by_path('orcamento-produto-personalizado'))
+            <form action="{{ get_permalink($quotePage) }}" method="post" class="mt-4">
+              <input type="hidden" name="title-prod" value="{{ $product->get_name() }}">
+              <button type="submit" class="btn-ghost w-full border-ink text-ink hover:bg-ink hover:text-white">SOLICITAR ORÇAMENTO</button>
+            </form>
+          @endif
+
+          <div class="mt-3 grid grid-cols-[1fr_auto] gap-3">
             <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="btn-ghost w-full normal-case tracking-normal">
               <x-icon name="whatsapp" class="size-5 text-[#1f8f4e]" /> <span class="sm:hidden">Dúvidas? WhatsApp</span><span class="hidden sm:inline">Tirar dúvidas no WhatsApp</span>
             </a>

@@ -25,7 +25,7 @@
     <div class="rounded-3xl border border-line bg-white p-6 sm:p-10">
       <h2 class="font-serif text-3xl">Envie uma mensagem</h2>
       <div class="dea-cf7 mt-6">
-        @php($form = get_posts(['post_type' => 'wpcf7_contact_form', 'numberposts' => 1]))
+        @php($form = get_posts(['post_type' => 'wpcf7_contact_form', 'title' => 'Contato', 'numberposts' => 1]) ?: get_posts(['post_type' => 'wpcf7_contact_form', 'numberposts' => 1, 'order' => 'ASC']))
         @if ($form)
           {!! do_shortcode('[contact-form-7 id="'.$form[0]->ID.'"]') !!}
         @else

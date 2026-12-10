@@ -299,6 +299,11 @@
   .dea-cf7 input:not([type=submit]), .dea-cf7 textarea, .dea-cf7 select { @apply dea-input mt-1.5; }
   .dea-cf7 input[type=submit] { @apply btn-dark; }
   .dea-cf7 .wpcf7-not-valid-tip { @apply mt-1 text-xs text-danger; }
+  .dea-cf7-grid { @apply grid gap-x-5 sm:grid-cols-2; }
+  .dea-cf7-grid > p { @apply contents; }
+  .dea-cf7-grid label { @apply mb-4; }
+  .dea-cf7-wide { @apply sm:col-span-2; }
+  .dea-cf7 .dea-req { @apply text-[11px] font-semibold text-danger; }
 }
 
 /* Montagem Express builder */
