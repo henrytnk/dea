@@ -73,7 +73,7 @@
   @if ($tiles)
     <section class="border-b border-line bg-white">
       <div class="container-site py-6">
-        <ul class="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible sm:px-0">
+        <ul class="-mx-4 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible sm:px-0">
           @if ($siblings && $parentTerm)
             <li class="snap-start">
               <a href="{{ get_term_link($parentTerm) }}" class="group flex h-full min-w-[7.5rem] flex-col items-center gap-2 rounded-2xl border border-line px-4 py-4 text-center transition hover:border-gold-soft hover:bg-sand">

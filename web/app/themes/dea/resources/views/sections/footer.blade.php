@@ -62,7 +62,7 @@
     </div>
   </div>
   <div class="border-t border-white/10">
-    <div class="container-site flex flex-col gap-2 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+    <div class="container-site flex flex-col gap-2 pb-24 pt-6 text-xs text-white/45 sm:flex-row sm:pb-6 sm:items-center sm:justify-between">
       <p>&copy; {{ date('Y') }} D&amp;A Paramentos. Todos os direitos reservados.</p>
       <p>Preços e disponibilidade sujeitos a alteração.</p>
     </div>

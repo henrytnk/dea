@@ -103,10 +103,10 @@
         <p class="eyebrow">Paramentos</p>
         <h2 class="section-title mt-3">Escolha por tipo de peça</h2>
       </div>
-      <ul class="-mx-4 mt-10 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-8">
+      <ul class="-mx-4 mt-10 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-8">
         @foreach ($types as $type)
-          <li class="snap-start">
-            <a href="{{ get_term_link($type) }}" class="group flex min-w-[8.5rem] flex-col items-center gap-3 rounded-3xl border border-line bg-white px-3 py-6 text-center transition duration-300 hover:-translate-y-1 hover:border-gold-soft hover:shadow-[0_20px_40px_-28px_rgba(14,23,72,.45)]">
+          <li class="flex snap-start">
+            <a href="{{ get_term_link($type) }}" class="group flex h-full w-full min-w-[8.5rem] flex-col items-center gap-3 rounded-3xl border border-line bg-white px-3 py-6 text-center transition duration-300 hover:-translate-y-1 hover:border-gold-soft hover:shadow-[0_20px_40px_-28px_rgba(14,23,72,.45)]">
               <span class="grid size-16 place-items-center rounded-full bg-sand text-gold ring-1 ring-line transition duration-300 group-hover:bg-navy group-hover:text-gold-soft group-hover:ring-navy">
                 <x-sacred-icon :name="\App\dea_icon_for($type->slug)" class="size-8" />
               </span>
@@ -168,7 +168,7 @@
         </div>
       </div>
       <div class="container-site mt-10">
-        <ul data-carousel-track class="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <ul data-carousel-track class="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth scroll-px-4 px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
           @foreach ($newest as $product)
             <li class="w-[70%] shrink-0 snap-start sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-3.75rem)/4)]">@include('partials.product-card', ['product' => $product])</li>
           @endforeach
