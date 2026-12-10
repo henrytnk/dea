@@ -9,9 +9,6 @@
   $topLevel = get_terms(['taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true, 'exclude' => $exclude]);
   $deptTerms = collect($topLevel)->filter(fn ($t) => in_array($t->slug, $mainSlugs, true))->sortBy(fn ($t) => array_search($t->slug, $mainSlugs))->values();
   $themes = collect($topLevel)->reject(fn ($t) => in_array($t->slug, $mainSlugs, true))->values();
-  $children = $term ? get_terms(['taxonomy' => 'product_cat', 'parent' => $term->term_id, 'hide_empty' => true]) : [];
-  $siblings = ($term && $term->parent) ? get_terms(['taxonomy' => 'product_cat', 'parent' => $term->parent, 'hide_empty' => true]) : [];
-  $tiles = $children ?: $siblings;
   $parentTerm = $term && $term->parent ? get_term($term->parent, 'product_cat') : null;
   $ancestors = $term ? get_ancestors($term->term_id, 'product_cat') : [];
   $root = $term ? ($ancestors ? get_term(end($ancestors), 'product_cat') : $term) : null;
@@ -68,37 +65,6 @@
       @endif
     </div>
   </section>
-
-  {{-- Sub-category tiles --}}
-  @if ($tiles)
-    <section class="border-b border-line bg-white">
-      <div class="container-site py-6">
-        <ul class="-mx-4 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible sm:px-0">
-          @if ($siblings && $parentTerm)
-            <li class="snap-start">
-              <a href="{{ get_term_link($parentTerm) }}" class="group flex h-full min-w-[7.5rem] flex-col items-center gap-2 rounded-2xl border border-line px-4 py-4 text-center transition hover:border-gold-soft hover:bg-sand">
-                <span class="grid size-12 place-items-center rounded-full bg-sand text-gold ring-1 ring-line"><x-sacred-icon name="diversos" class="size-6" /></span>
-                <span class="text-[13px] font-medium text-ink-soft group-hover:text-ink">Ver todos</span>
-              </a>
-            </li>
-          @endif
-          @foreach ($tiles as $tile)
-            <?php $active = $term && $tile->term_id === $term->term_id; ?>
-            <li class="snap-start">
-              <a href="{{ get_term_link($tile) }}" @if ($active) aria-current="page" @endif
-                 class="group flex h-full min-w-[7.5rem] flex-col items-center gap-2 rounded-2xl border px-4 py-4 text-center transition {{ $active ? 'border-ink bg-ink text-white' : 'border-line hover:border-gold-soft hover:bg-sand' }}">
-                <span class="grid size-12 place-items-center rounded-full ring-1 transition {{ $active ? 'bg-white/10 text-gold-soft ring-white/20' : 'bg-sand text-gold ring-line group-hover:bg-white' }}">
-                  <x-sacred-icon :name="\App\dea_icon_for($tile->slug)" class="size-6" />
-                </span>
-                <span class="text-[13px] font-medium leading-tight {{ $active ? 'text-white' : 'text-ink-soft group-hover:text-ink' }}">{{ $tile->name }}</span>
-                <span class="text-[11px] {{ $active ? 'text-white/60' : 'text-muted' }}">{{ $tile->count }}</span>
-              </a>
-            </li>
-          @endforeach
-        </ul>
-      </div>
-    </section>
-  @endif
 
   <div class="container-site grid gap-10 py-10 lg:grid-cols-[16rem_1fr] lg:gap-12 lg:py-14">
     {{-- Sidebar --}}

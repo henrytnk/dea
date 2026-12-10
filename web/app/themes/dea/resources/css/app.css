@@ -278,8 +278,8 @@
   .dea-cart-assure a { @apply mt-6 flex items-center justify-center gap-2 rounded-full border border-white/20 py-3 text-[13px] font-medium text-white transition hover:border-white hover:bg-white hover:text-ink; }
 
   /* Pagination */
-  .woocommerce-pagination ul { @apply flex flex-wrap items-center justify-center gap-2; }
-  .woocommerce-pagination .page-numbers { @apply grid h-12 min-w-12 place-items-center rounded-full border border-line bg-white px-3 text-sm font-medium text-ink-soft transition hover:border-gold-soft hover:text-ink; }
+  .woocommerce-pagination ul { @apply m-0 flex list-none flex-wrap items-center justify-center gap-2 border-0 p-0; }
+  .woocommerce-pagination :is(a, span).page-numbers { @apply grid h-12 min-w-12 place-items-center rounded-full border border-line bg-white px-3 text-sm font-medium text-ink-soft transition hover:border-gold-soft hover:text-ink; }
   .woocommerce-pagination .page-numbers.current { @apply border-ink bg-ink text-white; }
   .woocommerce-pagination .page-numbers.dots { @apply border-transparent bg-transparent; }
 
