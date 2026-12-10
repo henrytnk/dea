@@ -118,6 +118,11 @@ if (buy) {
       bar.classList.toggle('translate-y-full', !show);
       document.documentElement.classList.toggle('has-buybar', show);
     }).observe(buy);
+    // Bar button scrolls back to the buy box (works even when the URL already has #comprar)
+    bar.querySelector('a[href="#comprar"]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      buy.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
   }
 }
 

@@ -339,6 +339,10 @@
 }
 .dea-bare-tile { filter: grayscale(1) contrast(1.05) drop-shadow(0 6px 8px rgb(14 23 72 / .28)); }
 
+/* Product page: hidden "Limpar opções" link takes no space; anchor clears the sticky header */
+.variations .reset_variations[style*="hidden"] { display: none; }
+#comprar { scroll-margin-top: 7rem; }
+
 /* Live search dropdown */
 .dea-live { position: absolute; left: 0; right: 0; top: calc(100% + .5rem); z-index: 60; max-height: min(70vh, 34rem); overflow-y: auto; border-radius: 1.25rem; background: #fff; padding: .5rem; box-shadow: 0 24px 48px -20px rgb(14 23 72 / .35); outline: 1px solid var(--color-line); }
 .dea-live[aria-busy=true] { opacity: .7; }
