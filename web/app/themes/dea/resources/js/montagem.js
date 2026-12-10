@@ -291,7 +291,7 @@ export default function montagem(root) {
       const box = w >= h ? `width:100%;max-height:100%;aspect-ratio:${w}/${h}` : `height:100%;max-width:100%;aspect-ratio:${w}/${h}`;
       return `<span class="dea-tile-icon grid place-items-center !p-[6%]"><span class="relative block overflow-hidden" style="${box}"><img src="${url(o.src)}" alt="" loading="lazy" class="absolute max-w-none" style="width:${(100 / w).toFixed(2)}%;height:${(100 / h).toFixed(2)}%;left:${(-x / w * 100).toFixed(2)}%;top:${(-y / h * 100).toFixed(2)}%"></span></span>`;
     })() : null;
-    const whole = key === 'model' ? `<span class="dea-tile-icon relative"><img src="${url(o.src)}" alt="" loading="lazy" class="h-full w-full object-contain dea-bare"></span>`
+    const whole = key === 'model' ? `<span class="dea-tile-icon relative"><img src="${url(o.src)}" alt="" loading="lazy" class="h-full w-full object-contain dea-bare-tile"></span>`
       : key === 'placement' ? `<span class="dea-tile-icon relative"><span class="relative block h-full w-full" data-mini-placement="${o.id}"></span></span>`
       : null;
     const thumb = swatch || ribbon || layerCut || whole || (drawn
@@ -317,7 +317,14 @@ export default function montagem(root) {
       li.querySelector('[data-step-value]').textContent = value ? value.label : (open ? li.querySelector('[data-step-value]').dataset.hint : 'Conclua a etapa anterior');
       const groups = open ? groupsFor(key) : [];
       const cols = key === 'model' ? 'max-w-sm grid-cols-2' : (key === 'placement' ? 'grid-cols-3' : (['medallion', 'fabric'].includes(key) ? 'grid-cols-3 sm:grid-cols-6' : key === 'orphrey' ? 'grid-cols-3 sm:grid-cols-5' : 'grid-cols-3 sm:grid-cols-4 xl:grid-cols-5'));
-      body.innerHTML = groups.map((g) => `${g.label && groups.length > 1 ? `<p class="mb-3 mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted first:mt-0">${g.label}</p>` : ''}<div class="grid ${cols} gap-3">${g.options.map((o) => tile(key, o)).join('')}</div>`).join('');
+      // Long lists become one sideways-swipe row per group on phones (see .dea-swipe).
+      const swipe = ['fabric', 'orphrey', 'medallion'].includes(key) ? ' dea-swipe' : '';
+      body.innerHTML = groups.map((g) => `${g.label && groups.length > 1 ? `<p class="mb-3 mt-5 flex items-baseline justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted first:mt-0"><span>${g.label}</span>${swipe && g.options.length > 3 ? `<span class="shrink-0 font-medium normal-case tracking-normal sm:hidden">${g.options.length} opções ›</span>` : ''}</p>` : ''}<div class="grid ${cols} gap-3${swipe}">${g.options.map((o) => tile(key, o)).join('')}</div>`).join('');
+      // Keep the chosen tile in view inside its swipe row.
+      body.querySelectorAll('.dea-swipe [aria-pressed="true"]').forEach((t) => {
+        const row = t.parentElement;
+        row.scrollLeft = t.offsetLeft - row.offsetLeft - (row.clientWidth - t.offsetWidth) / 2;
+      });
       // Placement tiles: the garment as it is now, with that placement.
       body.querySelectorAll('[data-mini-placement]').forEach((el) => {
         el.innerHTML = layersHtml(layersWith({ placement: el.dataset.miniPlacement, medallion: null, front: null, back: null }));

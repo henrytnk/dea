@@ -102,7 +102,7 @@
               <button type="button" class="flex w-full items-center gap-4 px-5 py-4 text-left sm:px-6" data-step-toggle aria-expanded="{{ $i === 0 ? 'true' : 'false' }}" aria-controls="dea-step-{{ $step['key'] }}">
                 <span class="dea-step-num">{{ $i + 1 }}</span>
                 <span class="min-w-0 flex-1">
-                  <span class="flex items-center gap-2 font-serif text-xl text-ink">{{ $step['title'] }} @if (! empty($step['optional']))<span class="rounded-full bg-sand px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Opcional</span>@endif</span>
+                  <span class="flex flex-wrap items-center gap-x-2 gap-y-1 font-serif text-xl text-ink"><span class="whitespace-nowrap">{{ $step['title'] }}</span> @if (! empty($step['optional']))<span class="rounded-full bg-sand px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Opcional</span>@endif</span>
                   <span class="block truncate text-sm text-muted" data-step-value>{{ $step['hint'] }}</span>
                 </span>
                 <svg class="dea-step-chevron size-5 shrink-0 text-muted transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
