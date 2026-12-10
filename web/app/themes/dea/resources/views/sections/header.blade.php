@@ -77,11 +77,11 @@
           ?>
           <li class="group static">
             <a href="{{ $item['url'] ?? '#' }}"
-               class="relative flex h-12 items-center gap-1 whitespace-nowrap px-2.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-ink group-hover:text-ink xl:px-4 xl:text-[12px] {{ $item['active'] ? 'text-ink' : '' }}"
+               class="relative flex h-12 items-center gap-1 whitespace-nowrap px-2 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-ink-soft transition-colors hover:text-ink group-hover:text-ink xl:px-4 xl:text-[12px] xl:tracking-[0.14em] {{ $item['active'] ? 'text-ink' : '' }}"
                @if ($kids) aria-haspopup="true" @endif>
               {{ $item['title'] }}
               @if ($kids) <x-icon name="chevron-down" class="size-3.5 text-gold transition duration-200 group-hover:rotate-180" /> @endif
-              <span class="absolute inset-x-2.5 bottom-0 h-0.5 origin-center scale-x-0 rounded-full bg-gold-soft transition duration-300 group-hover:scale-x-100 xl:inset-x-4 {{ $item['active'] ? 'scale-x-100' : '' }}"></span>
+              <span class="absolute inset-x-2 bottom-0 h-0.5 origin-center scale-x-0 rounded-full bg-gold-soft transition duration-300 group-hover:scale-x-100 xl:inset-x-4 {{ $item['active'] ? 'scale-x-100' : '' }}"></span>
             </a>
 
             @if ($kids)
