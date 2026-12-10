@@ -221,7 +221,7 @@
           <p class="truncate text-xs text-muted">{{ $product->get_name() }}</p>
           @if ($priceHtml)<p class="price truncate text-base font-semibold text-ink">{!! $priceHtml !!}</p>@endif
         </div>
-        <a href="#comprar" class="btn-dark shrink-0 px-5">Pedir orçamento</a>
+        <a href="#comprar" class="btn-dark shrink-0 px-5">Comprar</a>
       </div>
     </div>
 

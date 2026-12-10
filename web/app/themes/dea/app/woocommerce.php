@@ -148,8 +148,26 @@ function dea_term_and_children(string $slug): array
 /**
  * Button labels used on the live store.
  */
-add_filter('woocommerce_product_single_add_to_cart_text', fn () => 'Adicionar ao orçamento');
-add_filter('woocommerce_product_add_to_cart_text', fn () => 'Ver detalhes');
+// Button labels match the live site exactly.
+add_filter('woocommerce_product_single_add_to_cart_text', fn () => 'Comprar');
+add_filter('woocommerce_product_add_to_cart_text', fn () => 'ver detalhes');
+
+/**
+ * Cart and checkout block buttons: same wording as the live site's cart
+ * ("Continuar para a finalização de compra") and checkout ("Finalizar pedido").
+ */
+add_filter('render_block', function ($html, $block) {
+    $labels = [
+        'woocommerce/proceed-to-checkout-block' => ['data-button-label', 'Continuar para a finalização de compra'],
+        'woocommerce/checkout-actions-block' => ['data-place-order-button-label', 'Finalizar pedido'],
+    ];
+    if (! isset($labels[$block['blockName'] ?? ''])) {
+        return $html;
+    }
+    [$attr, $label] = $labels[$block['blockName']];
+
+    return preg_replace('/<div\b/', '<div '.$attr.'="'.esc_attr($label).'"', $html, 1);
+}, 10, 2);
 
 /**
  * Empty cart state, used inside the cart block: [dea_cart_empty]

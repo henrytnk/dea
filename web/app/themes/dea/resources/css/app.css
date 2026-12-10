@@ -207,7 +207,7 @@
   .wc-block-cart .wc-block-components-totals-item__description { @apply text-xs text-muted; }
   .wc-block-cart .wc-block-cart__submit-container { @apply p-0!; }
   .wc-block-cart .wc-block-cart__submit-button { @apply mt-2 min-h-14! bg-navy! text-[13px]! font-semibold! uppercase tracking-[0.16em] text-white! hover:bg-ink!; }
-  .wc-block-cart .wc-block-cart__submit-button .wc-block-components-button__text { @apply text-[13px] font-semibold uppercase tracking-[0.16em]; }
+  .wc-block-cart .wc-block-cart__submit-button .wc-block-components-button__text { @apply text-[12px] font-semibold uppercase tracking-[0.05em] sm:text-[13px] sm:tracking-[0.12em]; }
   .wc-block-cart:not(.is-large) .wc-block-cart-items__row { grid-template-columns: 72px minmax(0, 1fr) !important; }
   .wc-block-cart:not(.is-large) .wc-block-cart-item__image { grid-column: 1 !important; grid-row: 1 / span 2 !important; @apply w-[72px]!; }
   .wc-block-cart:not(.is-large) .wc-block-cart-item__product { grid-column: 2 !important; grid-row: 1 !important; @apply pb-2!; }
