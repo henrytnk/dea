@@ -113,7 +113,7 @@
           @if ($quotePage = get_page_by_path('orcamento-produto-personalizado'))
             <form action="{{ get_permalink($quotePage) }}" method="post" class="mt-4">
               <input type="hidden" name="title-prod" value="{{ $product->get_name() }}">
-              <button type="submit" class="btn-ghost w-full border-ink text-ink hover:bg-ink hover:text-white">SOLICITAR ORÇAMENTO</button>
+              <button type="submit" class="btn-ghost w-full border-ink text-ink hover:bg-ink hover:text-white">Solicitar orçamento</button>
             </form>
           @endif
 

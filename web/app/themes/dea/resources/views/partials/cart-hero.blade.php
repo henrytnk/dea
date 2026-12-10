@@ -23,10 +23,10 @@
           <?php $done = $i < $active; $current = $i === $active; ?>
           <li class="flex items-center gap-2 sm:gap-3" @if ($current) aria-current="step" @endif>
             @if ($done && $url)<a href="{{ $url }}" class="flex items-center gap-2 sm:gap-3 hover:text-gold">@endif
-            <span class="grid size-8 shrink-0 place-items-center rounded-full font-serif text-base {{ $current ? 'bg-ink text-gold-soft' : ($done ? 'bg-gold-soft text-navy' : 'border border-line-strong bg-white text-muted') }}">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full font-sans text-sm font-semibold tabular-nums lining-nums {{ $current ? 'bg-ink text-white' : ($done ? 'bg-gold-soft text-navy' : 'border border-line-strong bg-white text-ink-soft') }}">
               @if ($done)<x-icon name="check" class="size-4" />@else{{ $i + 1 }}@endif
             </span>
-            <span class="{{ $current ? 'text-ink' : ($done ? 'hidden text-ink-soft sm:inline' : 'hidden text-muted sm:inline') }}">{{ $step }}</span>
+            <span class="whitespace-nowrap {{ $current ? 'text-ink' : ($done ? 'hidden text-ink-soft sm:inline' : 'hidden text-muted sm:inline') }}">{{ $step }}</span>
             @if ($done && $url)</a>@endif
           </li>
           @if (! $loop->last)<li aria-hidden="true" class="h-px w-5 sm:w-10 {{ $done ? 'bg-gold-soft' : 'bg-line-strong' }}"></li>@endif
