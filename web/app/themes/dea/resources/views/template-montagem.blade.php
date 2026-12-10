@@ -116,7 +116,7 @@
         <div class="mt-6 rounded-3xl bg-navy p-6 text-white sm:p-7">
           <p class="font-serif text-2xl text-white">Pronto para o orçamento?</p>
           <p class="mt-1 text-sm text-white/65">Complete até o medalhão e envie a sua personalização. Respondemos com valores e prazos.</p>
-          <a href="#orcamento-montagem" class="btn-gold mt-5 w-full justify-center aria-disabled:pointer-events-none aria-disabled:opacity-45" data-to-form aria-disabled="true">Finalizar personalização</a>
+          <a href="#orcamento-montagem" class="btn-gold mt-5 w-full justify-center aria-disabled:pointer-events-none aria-disabled:bg-white/10! aria-disabled:text-white/75! aria-disabled:shadow-none! aria-disabled:ring-1 aria-disabled:ring-white/25" data-to-form aria-disabled="true">Finalizar personalização</a>
         </div>
       </div>
     </div>
