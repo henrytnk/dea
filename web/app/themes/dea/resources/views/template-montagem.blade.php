@@ -30,15 +30,16 @@
         <h1 class="mt-5 font-serif text-5xl leading-[1] text-white sm:text-6xl lg:text-7xl">Montagem <em class="font-medium text-gold-soft">Express</em></h1>
         <p class="mt-6 max-w-lg text-[17px] leading-8 text-white/70">Monte a sua casula ou dalmática peça por peça: tecido, galão, medalhão e símbolos bordados. Veja o resultado na hora e envie para orçamento.</p>
       </div>
-      <ul class="grid grid-cols-3 gap-3 text-sm">
-        @foreach ([['casula', 'Escolha', 'modelo e tecido'], ['agulha', 'Personalize', 'galão e bordados'], ['estrela', 'Receba', 'o orçamento']] as [$icon, $a, $b])
-          <li class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-            <span class="grid size-12 place-items-center rounded-full bg-gold-soft/10 text-gold-soft ring-1 ring-gold-soft/35"><x-sacred-icon :name="$icon" class="size-6" /></span>
-            <p class="mt-4 font-semibold text-white">{{ $a }}</p>
-            <p class="text-white/60">{{ $b }}</p>
+      <ol class="grid grid-cols-3 gap-2 sm:gap-3">
+        @foreach ([['casula', 'Escolha', 'modelo e tecido'], ['agulha', 'Personalize', 'galão e bordados'], ['estrela', 'Receba', 'o orçamento']] as $n => [$icon, $a, $b])
+          <li class="relative rounded-2xl bg-[#0d1a63] shadow-[0_18px_40px_-24px_rgba(0,0,0,.8)] ring-1 ring-gold-soft/25 px-3 py-4 sm:p-5">
+            <span class="absolute right-4 top-4 font-sans text-xs font-semibold tabular-nums text-gold-soft sm:right-5 sm:top-5">0{{ $n + 1 }}</span>
+            <span class="grid size-11 place-items-center rounded-full bg-gold-soft text-navy sm:size-12"><x-sacred-icon :name="$icon" class="size-6" /></span>
+            <p class="mt-4 text-sm font-semibold text-white sm:text-base">{{ $a }}</p>
+            <p class="mt-0.5 text-sm leading-snug text-white/85">{{ $b }}</p>
           </li>
         @endforeach
-      </ul>
+      </ol>
     </div>
   </section>
 
