@@ -191,7 +191,7 @@ function dea_icon_for(string $slug): string
  * Reassurance notes under the cart's checkout button.
  */
 add_filter('render_block_woocommerce/proceed-to-checkout-block', function ($html) {
-    return $html.\Roots\view('partials.cart-assure')->render();
+    return $html.\Roots\view('partials.cart-assure', ['light' => true])->render();
 });
 
 add_filter('render_block_woocommerce/cart-line-items-block', function ($html) {
