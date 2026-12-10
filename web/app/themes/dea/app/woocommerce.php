@@ -201,3 +201,75 @@ add_filter('render_block_woocommerce/cart-line-items-block', function ($html) {
 add_filter('render_block_woocommerce/checkout-order-summary-block', function ($html) {
     return $html.\Roots\view('partials.cart-assure', ['light' => true])->render();
 });
+
+/**
+ * Live search: GET /wp-json/dea/v1/search?q=... returns a few matching
+ * categories and products for the header search dropdown.
+ */
+add_action('rest_api_init', function () {
+    register_rest_route('dea/v1', '/search', [
+        'methods' => 'GET',
+        'permission_callback' => '__return_true',
+        'args' => ['q' => ['type' => 'string', 'required' => true, 'sanitize_callback' => 'sanitize_text_field']],
+        'callback' => function (\WP_REST_Request $request) {
+            $q = trim((string) $request['q']);
+            if (mb_strlen($q) < 2) {
+                return ['products' => [], 'categories' => [], 'total' => 0];
+            }
+
+            $query = new \WP_Query([
+                'post_type' => 'product',
+                'post_status' => 'publish',
+                's' => $q,
+                'posts_per_page' => 6,
+                'no_found_rows' => false,
+                'tax_query' => [[
+                    'taxonomy' => 'product_visibility',
+                    'field' => 'name',
+                    'terms' => ['exclude-from-search'],
+                    'operator' => 'NOT IN',
+                ]],
+            ]);
+
+            $text = fn ($html) => trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags($html), ENT_QUOTES, 'UTF-8')));
+
+            $products = array_values(array_filter(array_map(function ($post) use ($text) {
+                $product = wc_get_product($post);
+                if (! $product) {
+                    return null;
+                }
+                $cat = get_the_terms($product->get_id(), 'product_cat');
+                $price = $product->is_on_sale() && $product->is_type('simple')
+                    ? wc_price($product->get_price())
+                    : $product->get_price_html();
+
+                return [
+                    'title' => $product->get_name(),
+                    'url' => get_permalink($product->get_id()),
+                    'image' => wp_get_attachment_image_url($product->get_image_id(), 'thumbnail') ?: wc_placeholder_img_src('thumbnail'),
+                    'category' => $cat && ! is_wp_error($cat) ? $cat[0]->name : '',
+                    'price' => $text($price),
+                ];
+            }, $query->posts)));
+
+            $categories = array_map(fn ($t) => [
+                'title' => $t->name,
+                'url' => get_term_link($t),
+                'count' => (int) $t->count,
+            ], get_terms([
+                'taxonomy' => 'product_cat',
+                'name__like' => $q,
+                'hide_empty' => true,
+                'number' => 3,
+                'exclude' => [get_option('default_product_cat')],
+            ]) ?: []);
+
+            return [
+                'products' => $products,
+                'categories' => $categories,
+                'total' => (int) $query->found_posts,
+                'all' => add_query_arg(['s' => $q, 'post_type' => 'product'], home_url('/')),
+            ];
+        },
+    ]);
+});

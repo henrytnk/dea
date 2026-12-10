@@ -1,7 +1,9 @@
 import.meta.glob(['../images/**', '../fonts/**']);
 import montagem from './montagem';
+import liveSearch from './live-search';
 
 document.querySelectorAll('[data-montagem]').forEach((el) => montagem(el));
+document.querySelectorAll('form[role="search"]').forEach((form, n) => liveSearch(form, n));
 
 // Mobile drawer
 const drawer = document.querySelector('[data-drawer]');
