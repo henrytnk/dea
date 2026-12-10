@@ -267,7 +267,8 @@ export default function montagem(root) {
 
   const tile = (key, o) => {
     const on = state[key] === o.id;
-    const swatch = o.swatch ? `<img src="${upl(o.swatch, '300x300')}" alt="" loading="lazy" class="h-full w-full rounded-xl object-cover">` : null;
+    // Some store photos have no 300x300 copy: fall back to the full photo.
+    const swatch = o.swatch ? `<img src="${upl(o.swatch, '300x300')}" onerror="this.onerror=null;this.src='${upl(o.swatch)}'" alt="" loading="lazy" class="h-full w-full rounded-xl object-cover">` : null;
     const drawn = o.thumb && (ICONS[o.thumb] || fabricSwatch(o.thumb) || medallionIcon(o.thumb) || symbolIcon(o.thumb));
     const cut = (o.photo && o.crop) ? (() => {
       const [x, y, w, h] = o.crop;
