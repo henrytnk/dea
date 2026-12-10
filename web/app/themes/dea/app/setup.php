@@ -172,3 +172,15 @@ add_action('widgets_init', function () {
         'id' => 'sidebar-footer',
     ] + $config);
 });
+
+/**
+ * Favicon from the theme when no Site Icon is set in WordPress.
+ */
+add_action('wp_head', function () {
+    if (has_site_icon()) {
+        return;
+    }
+
+    $icon = esc_url(Vite::asset('resources/images/favicon.png'));
+    echo "<link rel=\"icon\" type=\"image/png\" href=\"{$icon}\">\n<link rel=\"apple-touch-icon\" href=\"{$icon}\">\n";
+}, 2);

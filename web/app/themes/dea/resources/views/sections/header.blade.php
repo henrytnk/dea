@@ -36,8 +36,7 @@
       @if (has_custom_logo())
         {!! wp_get_attachment_image(get_theme_mod('custom_logo'), 'medium', false, ['class' => 'h-10 w-auto lg:h-12']) !!}
       @else
-        <span class="font-serif text-[26px] font-semibold tracking-tight lg:text-[30px]">D<span class="text-gold">&amp;</span>A</span>
-        <span class="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.42em] text-muted">Paramentos</span>
+        <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="{{ $siteName }}" width="200" height="141" class="h-12 w-auto lg:h-16">
       @endif
     </a>
 
