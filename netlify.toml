@@ -1,0 +1,5 @@
+# Static demo of the site. Build it locally with bin/demo/build.sh,
+# then commit and push the ./demo folder (no build step on Netlify).
+[build]
+  publish = "demo"
+  command = ""

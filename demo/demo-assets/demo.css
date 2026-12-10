@@ -1,0 +1,15 @@
+#dea-demo-note {
+  position: fixed; left: 50%; bottom: 1.25rem; z-index: 9999;
+  width: min(26rem, calc(100vw - 2rem)); padding: 1.1rem 2.75rem 1.1rem 1.25rem;
+  border-radius: 1.25rem; background: #00083a; color: #fff;
+  box-shadow: 0 24px 48px -16px rgba(0, 8, 58, .55);
+  font: 14px/1.5 Montserrat, ui-sans-serif, system-ui, sans-serif;
+  opacity: 0; pointer-events: none; transform: translate(-50%, 1rem);
+  transition: opacity .2s ease, transform .2s ease;
+}
+#dea-demo-note.is-open { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+#dea-demo-note p { margin: 0; color: rgba(255, 255, 255, .88); }
+#dea-demo-note .dea-demo-title { margin-bottom: .25rem; color: #cca75d; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+#dea-demo-note a { display: inline-block; margin-top: .6rem; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#dea-demo-note .dea-demo-close { position: absolute; top: .5rem; right: .6rem; width: 2rem; height: 2rem; border: 0; background: none; color: rgba(255, 255, 255, .7); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { #dea-demo-note { transition: none; } }
